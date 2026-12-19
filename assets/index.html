@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; media-src 'self' file:; img-src 'self' file:">
+<title>Lexi · Lexicology</title><style>@font-face{font-family:Manrope;src:url(type/manrope.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:Lora;src:url(type/lora.ttf);font-weight:400 700;font-display:swap}
+:root{color-scheme:only light;--bg:#f8f8f3;--ink:#172e2d;--teal:#16554e;--muted:#546964;--edge:#dde4db;--serif:Lora,Georgia,serif;--reading:18px;background:var(--bg);color:var(--ink);font:500 16px/1.53 Manrope,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow-wrap:anywhere}
+main{width:100%;max-width:720px;margin:auto;padding:17px 19px calc(105px + env(safe-area-inset-bottom))}
+svg{flex:none;vertical-align:middle}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.28;font-size:14px;font-weight:800;min-height:44px;padding:8px 11px;transition:opacity .15s,background .15s,transform .15s}
+button:active{transform:scale(.982);opacity:.8}
+button:disabled{opacity:.42}
+h1,h2,h3,p{margin:0}
+h1,h2,.title{font-family:var(--serif);font-weight:550;letter-spacing:-.7px;line-height:1.19}
+h1{font-size:clamp(25px,6.6vw,34px);margin:9px 0 21px}
+h1.mainTitle{font-size:clamp(34px,9vw,42px);letter-spacing:-1.6px;margin:17px 0}
+h2{font-size:22px;letter-spacing:-.55px;margin:20px 0 13px}
+h3{font-size:16px;margin:18px 0 10px}
+p{margin:12px 0}
+hr{border:none;border-top:1px solid var(--edge);margin:23px 0}
+small,.eyebrow{font-size:11px;font-weight:800;line-height:1.45;color:var(--teal);letter-spacing:1.4px}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:12px 0 9px}
+header,.head,.mast,.paraBar,.draftLine,summary,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:-7px 0 8px;min-height:44px}
+.plain,.voice{color:var(--teal);padding:4px 2px}
+.plain.back{font-size:14px}
+.pin,.searchIcon{width:44px;margin-right:-10px}
+.pin[aria-pressed=true] svg{fill:#efc480}
+.mast{justify-content:flex-start;line-height:1;font-family:var(--serif);font-size:26px;font-weight:650;letter-spacing:-1.2px}
+.mast i{height:17px;width:1px;background:#c6d0c8;margin:0 6px}
+.mast small{font-family:Manrope;font-size:10px;letter-spacing:1.8px;color:#516964}
+.mast button{margin-left:auto}
+.logo{background:var(--teal);color:#fff7df;width:36px;height:36px;display:grid;place-items:center;border-radius:11px}
+.hero,.studyBox{border-radius:20px;position:relative;background:linear-gradient(112deg,#103a38,#17594f);color:#fff;overflow:hidden;padding:22px;box-shadow:0 5px 14px #14363210}
+.hero>div{width:64%;position:relative}
+.hero img{height:93%;width:48%;object-fit:contain;position:absolute;right:-5%;bottom:0}
+.hero small,.studyBox small{color:#f3d9a5;font-size:10px;letter-spacing:1.55px}
+.hero h2,.studyBox h2{color:#fffcf2;font-size:clamp(19px,5.25vw,26px);font-weight:500;line-height:1.27;margin:8px 0 19px;letter-spacing:-.3px}
+.hero h2{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ivory,.primary,.outline{padding:12px 15px;border-radius:12px;min-height:47px;font-weight:800}
+.ivory{background:#ffefd0;color:#153f3d;min-height:42px;padding:10px 15px;font-size:13px}
+.primary{background:var(--teal);color:white}
+.outline{color:var(--teal);background:#fff;border:1px solid #cddbd4}
+.full{width:100%;margin-top:12px}
+.endLink{display:flex;margin:14px auto 0}
+.head{margin:26px 0 12px}
+.head.compact{margin:14px 0 9px;font-size:15px}
+.head h2{margin:0}
+.head strong,.head #count{color:var(--teal);font-size:14px;font-weight:750}
+.head.compact>strong{font-size:16px;color:var(--ink)}
+.line{height:5px;border-radius:4px;overflow:hidden;background:#dfe6dc;margin:0 0 16px}
+.line i{display:block;height:100%;border-radius:4px;background:#268175}
+.list,.paper,.flash,.totals>div,.result{border:1px solid var(--edge);border-radius:18px;background:#fff;margin:12px 0;box-shadow:0 3px 6px #19372904}
+.qrow{display:flex;width:100%;gap:13px;padding:18px 14px;align-items:flex-start;text-align:left}
+.qrow+.qrow{border-top:1px solid #e8ede7}
+.qrow>svg{margin:8px 0 0;color:#778c84}
+.no{font:800 12px Manrope;letter-spacing:.3px;display:grid;place-items:center;background:#edf3ed;color:var(--teal);width:34px;height:34px;flex-shrink:0;border-radius:10px}
+.no.ok{background:var(--teal);color:#fff}
+.title{flex:1;font-size:17px;line-height:1.33;letter-spacing:-.2px}
+.meta{display:block;margin-top:8px;color:#617570;font:650 12px Manrope;letter-spacing:0}
+nav{z-index:5;display:flex;position:fixed;bottom:0;left:0;right:0;justify-content:center;background:#fff;border-top:1px solid var(--edge);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:170px;display:flex;flex-direction:column;gap:4px;color:#657570;font-size:11px;padding:7px 1px;border-radius:13px;font-weight:700}
+nav .current{color:#104c43;background:#e6f1e9;font-weight:800}
+.seg{display:flex;gap:3px;background:#e8ede7;border-radius:13px;padding:4px;margin:16px 0}
+.seg button{flex:1;padding:7px 2px;min-height:38px;border-radius:10px;color:#526962;font-size:14px}
+.seg .active{color:var(--teal);background:white;box-shadow:0 1px 5px #1a402424}
+.prose,#source{font-family:var(--serif);font-size:var(--reading);font-weight:400;line-height:1.66;color:#1b302e;white-space:pre-wrap;letter-spacing:.01px}
+.prose:last-child{margin-bottom:0}
+details{margin:10px 0;background:#ebf1eb;border-radius:13px}
+summary{list-style:none;padding:12px 14px;font-size:14px;font-weight:750;color:#215c50;min-height:45px}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(180deg)}
+details>div{padding:4px 14px 15px}
+details .prose{font-size:calc(var(--reading) - 1px)}
+.standalone,.flash,.result{padding:18px}
+.paper>.paragraph{padding:13px 17px 20px}
+.paragraph+.paragraph{border-top:1px solid var(--edge)}
+.paraBar{margin:0 0 5px}
+.paraBar small{color:#6b7c73;letter-spacing:1.15px}
+.paragraph p{margin:5px 0 0}
+.voice,.paraBar button{font-size:13px;min-height:36px}
+.voice{background:#e8f1eb;border-radius:20px;padding:5px 12px;color:#104c43}
+.head .voice{background:#dcece4}
+.scrollTable{overflow-x:auto;border:1px solid #dae2d9;margin-top:13px;border-radius:10px;background:#fff}
+table{width:100%;font:550 14px/1.45 Manrope;text-align:left;border-spacing:0}
+th,td{min-width:120px;vertical-align:top;padding:9px;white-space:pre-wrap;border-right:1px solid #e3ebe2;border-bottom:1px solid #e3ebe2;overflow-wrap:normal}
+th{background:#dce9df}
+td:last-child{min-width:162px}
+.termRow{align-items:center;padding:13px}
+.termRow>svg{margin-top:0}
+.instruction,.fine,.draftLine,.totals p{font-size:14px;line-height:1.5;color:var(--muted)}
+.fine,.draftLine,.totals p{font-size:13px}
+.tools>*{flex:1;min-width:0}
+.masked{margin:13px 0 5px;height:55px;background:linear-gradient(#e9ede9,#e9ede9) top left/96% 9px no-repeat,linear-gradient(#e9ede9,#e9ede9) center left/100% 9px no-repeat,linear-gradient(#e9ede9,#e9ede9) bottom left/72% 9px no-repeat}
+textarea,input{width:100%;padding:13px;background:#fff;border:1px solid #cddad1;border-radius:14px;font-size:16px}
+textarea{display:block;font:400 var(--reading)/1.55 var(--serif);resize:vertical;scroll-margin:20px 0 95px}
+textarea:focus,input:focus{outline:2px solid #428479;outline-offset:1px}
+.pill{display:inline-block;font:750 11px Manrope;letter-spacing:0;border-radius:8px;background:#e4ece8;padding:4px 8px;color:#23564f;margin-left:4px}
+.pill.again,.pill.assisted{color:#8e5017;background:#f9ecd4}
+.diff,.hint{background:#f8f7f0;padding:14px;border-radius:12px}
+.diff mark{background:#f6dfa6;color:#60410b;border-radius:3px}
+.mine mark{background:#fed5cf;color:#902521;text-decoration:line-through}
+.hint{background:#f0e9d8;margin-top:14px;font-size:14px;scroll-margin-bottom:90px}
+#writingResult{scroll-margin:15px}
+.result.success{background:#e0efe4}
+.result h2{margin-top:7px}
+.studyBox{margin-bottom:12px}
+.studyBox p{color:#e0f1e8;font-size:14px}
+.flash{margin:20px 0;padding:23px 20px;border-top:4px solid #216458}
+.flash h1{margin-top:29px;font-size:27px}
+.flash .instruction{margin-bottom:30px}
+.flash details{margin:22px 0 0}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.totals>div{margin:0;padding:14px}
+.totals h2{margin:10px 0;font-size:24px}
+.totals p{margin-bottom:0}
+.standalone h3:first-child{margin-top:0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:89%;text-align:center;background:#153e38;color:white;border-radius:16px;box-shadow:0 3px 18px #172e2d33;padding:12px 17px;font-size:14px;z-index:10}
+@media(max-width:355px){main{padding-left:12px;padding-right:12px}.hero{padding:16px}.qrow{gap:9px;padding:15px 11px}.title{font-size:16px}.ivory{padding:9px 12px}.primary,.outline{font-size:13px;padding:11px 9px}.flash{padding:17px 14px}.seg button{font-size:13px}.paper>.paragraph{padding-left:13px;padding-right:13px}}
+.guidedLink{margin:0 0 11px}
+.gap,.blank{font-size:14px;letter-spacing:3px;min-width:52px;padding:2px 6px;min-height:26px;margin:2px 2px;background:#dcece6;color:#296955;border-radius:6px;vertical-align:middle}
+.revealed{background:#dcece6;color:#134a40}
+.lex{width:100%;height:100%;overflow:visible}
+.lex .tailFox{transform-origin:134px 168px;animation:wagtail 2.45s ease-in-out infinite}
+.lex .headFox{transform-origin:104px 120px;animation:nod 3.9s ease-in-out infinite}
+.lex .scarf{transform-origin:78px 132px;animation:swish 3s ease-in-out infinite}
+.lex .earL{transform-origin:50px 72px;animation:earshot 4.7s ease-in-out infinite}
+.lex .earR{transform-origin:158px 72px;animation:earshot 4.7s .19s ease-in-out infinite}
+.lex .blink{transform-origin:104px 86px;animation:blink 4.6s infinite}
+.lex .gaze{transform:translate(var(--look,0),var(--down,0));transition:transform .26s ease-out}
+.lex .surprise,.lex .yip,.happy .gaze,.happy .smile,.oops .smile{display:none}
+.happy .lex .yip,.oops .surprise{display:block}
+.lex .pawL{transform-origin:67px 139px}.lex .pawR{transform-origin:141px 139px}
+.lex .pawL,.lex .pawR{transition:transform .32s cubic-bezier(.15,.83,.3,1.3)}
+.happy .lex .pawL{transform:rotate(85deg)}.happy .lex .pawR{transform:rotate(-85deg)}
+.oops .lex .headFox{animation:none;transform:rotate(11deg)}.oops .lex .pawL{transform:rotate(125deg)}
+.lex .hop,.shadowFox{transform-origin:105px 188px}
+.happy .lex .hop{animation:hop .85s both}.happy .shadowFox{animation:less .85s both}
+@keyframes less{40%{transform:scale(.62);opacity:.12}}
+@keyframes hop{0%,100%{transform:none}14%{transform:scale(1.09,.85)}38%{transform:translateY(-28px) scale(.93,1.06) rotate(-5deg)}63%{transform:scale(1.07,.89)}80%{transform:translateY(-6px)}}
+@keyframes blink{0%,64%,70%,100%{transform:none}66%,68%{transform:scaleY(.08)}}
+@keyframes wagtail{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(14deg)}}
+@keyframes nod{0%,100%{transform:translateY(2px) rotate(2deg)}50%{transform:translateY(-3px) rotate(-2deg)}}
+@keyframes swish{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(18deg)}}
+@keyframes earshot{0%,65%,78%,100%{transform:none}70%{transform:rotate(14deg)}}
+@keyframes hello{0%,66%,100%{transform:none}74%,83%,92%{transform:rotate(-101deg)}78%,87%{transform:rotate(-63deg)}}
+.mint{animation:boatW 1.8s alternate infinite ease-in-out}
+.mint .wing{transform-origin:60px 70px;animation:flap .38s alternate infinite ease-in-out}
+@keyframes flap{to{transform:scaleY(.5)}}
+.mist,.extraSky .realm .land:after,.extraSky .taskScene .land:after{content:'';position:absolute;inset:-14% -24% 40%;background:repeating-linear-gradient(109deg,#6fe7ff40,#60ffc5bf 16%,#aac3ff35 27%,#f189ff96 35%);animation:polar 4.5s ease-in-out infinite alternate;mask-image:linear-gradient(black,transparent);-webkit-mask-image:linear-gradient(black,transparent);pointer-events:none}
+@keyframes polar{from{transform:skew(-20deg) translateX(-8%)}to{transform:skew(15deg) translateX(12%)}}
+.skyfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--wash),transparent 90%)}
+.skyfx i{font-style:normal;position:absolute;animation:flakes 4.8s linear infinite;line-height:1;text-shadow:0 0 7px currentColor}
+.skyfx1 i,.skyfx6 i{animation:litFx 3s ease-in-out infinite}
+.skyfx2 i,.skyfx7 i{animation:rainFx 1.7s linear infinite}
+.skyfx5 i{animation:flakes 5s infinite reverse}
+.skyfx8 i,.skyfx9 i{animation:cloudFx 10s ease-in-out alternate infinite}
+@keyframes flakes{from{transform:translate(-9px,-70px) rotate(0);opacity:0}40%{opacity:1}to{transform:translate(18px,120px) rotate(90deg);opacity:0}}
+@keyframes litFx{0%,100%{opacity:.2;transform:scale(.6)}55%{opacity:1;transform:scale(1.3) translateY(-8px)}}
+@keyframes rainFx{0%{transform:translate(70px,-70px);opacity:0}45%{opacity:1}100%{transform:translate(-55px,55px);opacity:0}}
+@keyframes cloudFx{from{transform:translateX(-12px)}to{transform:translateX(56px)}}
+@font-face{font-family:Nunito;src:url(type/nunito.ttf);font-weight:200 1000;font-display:swap}
+:root:has(body.lexiUI){background:#f6f5ff}
+body.lexiUI{--bg:#f6f5ff;--ink:#302651;--teal:#5c3dd1;--edge:#e7e2f5;--muted:#665d82;color:var(--ink);background:var(--bg);min-height:100vh;font-family:Nunito,Manrope,sans-serif;font-weight:650}
+.lexiUI main{padding-top:16px}
+.lexiUI .prose,.lexiUI #source{color:#2e2942}
+.lexiUI #source h2{color:#382965}
+.lexiUI .mast{font-family:Nunito}
+.brand41{display:flex;align-items:center;color:#5e3cdc;gap:7px;letter-spacing:-1.6px;font-size:26px;font-weight:1000;padding:0}
+.brand41 img{width:37px;height:37px;transform:rotate(-7deg);box-shadow:0 3px 4px #4732bc26;border-radius:12px}
+.xp41{margin-left:auto;background:#fff;box-shadow:0 3px 12px #3824590a,0 1px 3px #5539ae0c;min-height:34px;border-radius:30px;gap:4px;padding:7px 12px;font-size:13px;font-weight:900;color:#4a3978;white-space:nowrap;letter-spacing:-.3px}
+.xp41 i{margin:0 4px;background:#ece9fb}
+.lexiUI .mast .searchIcon{margin-left:0;width:38px}
+.lexiUI .mainTitle{font-family:Nunito;font-weight:1000;letter-spacing:-1.25px;font-size:clamp(31px,8.5vw,36px);margin:18px 0 13px}
+.lexiUI .head h2,.lexiUI .studyBox h2,.lexiUI .forms h2,.lexiUI h3{font-family:Nunito;font-weight:900}
+.lexiUI .hero,.lexiUI .studyBox,.portrait{position:relative;background:radial-gradient(circle at 76% 38%,#9a82ff 0,transparent 37%),linear-gradient(125deg,#4532a0,#7352df 85%);box-shadow:0 5px #ded7fc,0 8px 18px #3a288812;border-radius:22px;isolation:isolate;overflow:hidden}
+.lexiUI .hero{padding:21px 17px;min-height:196px;display:flex;align-items:center}
+.lexiUI .hero>div{width:59%;z-index:2;pointer-events:none}
+.lexiUI .hero>div button{pointer-events:auto}
+.lexiUI .hero small,.lexiUI .studyBox small{color:#fff0c1;letter-spacing:1.35px;font-weight:900}
+.lexiUI .hero h2{font-size:clamp(19px,5.25vw,26px);font-weight:600;line-height:1.19;margin:9px 0 18px;text-shadow:0 1px 6px #3722784a}
+.lexiUI .ivory{background:linear-gradient(#ffe49c,#ffca4d);box-shadow:0 4px #db8532;color:#422345;font-size:14px;font-weight:950;border-radius:13px}
+.lexiUI .hero .studyWindow{position:absolute;height:100%;width:100%;right:0;bottom:0}
+.windowZone{width:50%;position:absolute;inset:0 0 0 auto;z-index:-1;mask-image:linear-gradient(90deg,transparent 0,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.reader{position:absolute;bottom:5%;right:1%;width:43%;max-width:230px;aspect-ratio:220/204;display:block;padding:0;z-index:1;cursor:pointer}
+.pet{position:relative;display:block;width:100%;line-height:0;aspect-ratio:220/204}
+.reader .openBook{position:absolute;bottom:-3%;width:77%;height:auto;left:8%;filter:drop-shadow(0 4px 2px #28174938);pointer-events:none}
+.reader .mint,.fullFox .mint{width:36%;position:absolute;right:1%;bottom:74%;filter:drop-shadow(0 4px 2px #28174930)}
+.reader .pet:not(.happy) .pawR{animation:hello 6.4s infinite ease-in-out}
+.reader.happy .pawR{animation:none}
+.reader .gaze{animation:bookLook 5.2s ease-in-out infinite}
+@keyframes bookLook{0%,25%,100%{transform:none}33%,43%{transform:translate(-3px,5px)}54%,65%{transform:translate(3px,5px)}72%{transform:translate(0,0)}}
+@keyframes boatW{to{transform:translateY(-5px)}}
+.lexiUI .line{height:7px;background:#e6e1f7}
+.lexiUI .line i{background:linear-gradient(90deg,#8065ef,#6244d6)}
+.lexiUI .qrow+.qrow{border-color:#eeeaf9}
+.lexiUI .no{background:#eee9ff;font:900 14px Nunito;border-radius:11px;width:36px;height:36px;box-shadow:0 2px #ded5fa}
+.lexiUI .no.ok{background:#ddf8ef;color:#0c7d66;box-shadow:0 2px #bde8df}
+.lexiUI .meta,.lexiUI .qrow>svg{color:#70658d}
+.lexiUI .list,.lexiUI .paper,.lexiUI .flash,.lexiUI .totals>div,.lexiUI .result{border-radius:20px;box-shadow:0 3px #ebe7f8}
+.lexiUI nav{border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #2c216909;padding:7px 6px calc(7px + env(safe-area-inset-bottom))}
+.lexiUI nav button{color:#766e8e;font-size:11.5px;font-weight:800;min-width:0;padding:7px 1px;line-height:1.2}
+.lexiUI nav button.current{background:#eee9ff;color:#6042d9}
+.lexiUI nav img{height:22px;width:22px;transform:rotate(-6deg)}
+.lexiUI button,.lexiUI summary{font-weight:850}
+.lexiUI .primary{background:linear-gradient(120deg,#7654ed,#5d39d8);box-shadow:0 3px #42299f}
+.lexiUI .outline{border-color:#e3def3;box-shadow:0 3px #e2def3}
+.lexiUI .seg,.lexiUI details,.lexiUI .gap,.lexiUI .blank,.lexiUI .voice{background:#f0edff;color:#5335c1}
+.lexiUI .seg{background:#e9e5fa}
+.lexiUI .seg button{color:#695f8c}
+.lexiUI .seg .active,.lexiUI summary{color:#583cc4}
+.lexiUI .pill{color:#584599;background:#eae5ff}
+.lexiUI .pill.again,.lexiUI .pill.assisted{color:#814510;background:#ffedc5}
+.lexiUI .pill.exact,.lexiUI .pill.oral,.lexiUI .revealed{color:#096450;background:#dcf6ef}
+.lexiUI textarea,.lexiUI input,.lexiUI select{border-color:#dcd3f2;accent-color:#6745db}
+.lexiUI textarea:focus,.lexiUI input:focus{outline-color:#7450e5}
+.lexiUI .masked{filter:hue-rotate(130deg) saturate(3)}
+.lexiUI th{background:#e6dfff}
+.lexiUI td,.lexiUI th,.lexiUI .scrollTable{border-color:#e9e4fa}
+.lexiUI .flash{border-top-color:#7757eb}
+.lexiUI .studyBox{padding:21px 17px}
+.lexiUI .studyBox h2{max-width:65%;font-size:22px}
+.lexiUI .studyBox p{color:#efeaff}
+.lexiUI .studyBox .ivory{max-width:65%}
+.lexiUI #toast{background:#372662}
+.lexiUI .compact strong{color:#392e60}
+.littleLex{position:relative;display:inline-block;width:60px;line-height:0;flex:none}
+.lessonMarker,.cardID{display:flex;align-items:center;gap:8px}
+.subtleFox{width:46px}
+.lexiUI .cardID{justify-content:space-between;margin-bottom:-13px}
+.lexiUI .flash h1{margin-top:16px}
+.cardFox{width:84px;margin:-7px 0 0}
+.topicFox{position:absolute;right:3%;width:34%;max-width:185px;bottom:10%}
+.resultFox{float:right;width:68px}
+.finishFox{width:145px;margin:18px auto;display:block}
+.lexiUI .result.success{background:#e9faf3}
+.lexiUI .head.compact{margin-top:10px}
+.lexiUI .head.compact:has(.lessonMarker){margin-top:1px}
+.prefs41 input{padding:0;min-height:35px}
+.portrait{height:198px;padding:20px;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.portrait h1{font-family:Nunito;font-weight:1000;font-size:28px;letter-spacing:-1.3px;margin:0 0 12px}
+.fullFox{position:relative;width:min(56%,175px);margin-top:11px}
+.fullFox .mint{left:-13%;top:6%}
+.stats41{position:relative;z-index:1}
+.stats41 p{display:flex;align-items:center;font-size:15px;font-weight:850;gap:7px;margin:5px 0}
+.token41{position:relative;display:inline-block;vertical-align:middle;border-radius:50%;width:17px;height:17px;box-sizing:border-box;border:2px solid #ffc245;background:#f59e22;box-shadow:inset 0 1px 2px #d48111}
+.token41:after{position:absolute;content:'';width:6px;height:6px;background:#fff1a8;top:3.5px;left:3.5px;transform:rotate(45deg);border-radius:1px}
+.try41{background:white;border-radius:18px;padding:13px 15px;margin-top:12px}
+.try41 .tools{margin-top:9px}
+.goods41{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+#wardrobe select{width:100%;padding:11px;font:800 16px Nunito;color:#452f86;background:white;border-radius:13px;border:1px solid #ddd7f2}
+.lookItem{display:flex;flex-direction:column;justify-content:flex-start;background:#fff;box-shadow:0 3px #e9e4f9;font-size:13px;gap:8px;padding:8px 4px 10px;border-radius:16px;border:2px solid #fff}
+.lookItem small{margin-top:auto;letter-spacing:0;font-size:13px;display:flex;gap:5px;align-items:center}
+.lookItem.chosen41{border-color:#6740e1}
+.lookArt{display:grid;place-items:center;position:relative;width:90%;max-width:115px;aspect-ratio:1;border-radius:14px}
+.lookArt b{font-size:30px}
+.lookArt .pet,.lookArt .mint{width:100%;display:block}
+.lookArt .lex *,.lookArt .mint{animation:none}
+.swatch{background:#513b99;position:absolute;inset:0;border-radius:14px;overflow:hidden}
+.touchStar{position:fixed;pointer-events:none;animation:fly41 .6s both;z-index:10;font-size:22px}
+@keyframes fly41{from{transform:translate(-45%,-50%)}to{opacity:0;transform:translate(-55%,-280%) rotate(18deg)}}
+@media(min-width:520px){.reader{right:4%}.hero .windowZone{width:46%}.lexiUI .hero{min-height:260px;padding:28px}.lexiUI .mainTitle{margin:15px 0}.lexiUI .studyBox{min-height:216px}.goods41{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:365px){.lexiUI .hero{padding:17px 14px}.lexiUI .hero>div{width:61%}.brand41{font-size:22px}.brand41 img{width:32px;height:32px}.xp41{font-size:12px;gap:2px;padding:6px 7px}.xp41 i{margin:0 1px}.lexiUI .hero small{font-size:9px}.lexiUI .hero h2{font-size:18px}.lexiUI nav button{font-size:10px}.lexiUI .ivory{font-size:13px}.lexiUI .lessonMarker{font-size:15px}}
+.quietUI *,.quietUI *:before,.quietUI *:after{animation:none!important;transition:none!important}
+.lex .legB{stroke:#672738;stroke-width:16;stroke-linecap:round}
+.pet .lex{display:block}
+.lexiUI .mast .brand41{margin-left:0}
+.earned41{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:101;pointer-events:none;border-radius:26px;background:#39256b;color:white;display:flex;align-items:center;gap:4px;padding:12px 17px;font-size:14px;font-weight:900;box-shadow:0 3px 14px #2b1d5e36;animation:earned41 1.35s both}
+.earned41 .token41{margin-left:7px}
+@keyframes earned41{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}16%,78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,6px)}}
+</style></head>
+<body><main id="root"></main><nav id="tabs"></nav><div id="toast" role="status" hidden></div>
+<script>const course={"intro":["Лексикология","Как пользоваться конспектом","Конспект идёт по 10 темам курса, внутри каждой темы — экзаменационные вопросы 1–15, в конце — все 50 терминов.","У каждого вопроса два блока:","По-русски, чтобы понять — простое объяснение с примерами.","Ответ на экзамене (English) — готовый текст, который можно выучить и рассказать преподавателю.","Как учить: сначала прочитай русскую часть и убедись, что поняла. Потом прочитай английский ответ вслух 2–3 раза, закрой его и перескажи своими словами. Примеры слов выучи обязательно — преподаватели почти всегда просят «приведите пример».","Главная идея всего предмета в одной фразе: лексикология изучает слова — откуда они пришли, из чего состоят, как образуются, что значат, как связаны друг с другом и где употребляются. Каждая тема курса — это один из этих вопросов."],"questions":[{"topic":1,"title":"The word as the basic unit of the language","num":1,"notes":[[16,"Лексикология (от греч. lexis «слово» + logos «учение») — раздел языкознания, который изучает слова и словарный состав языка. Она связана с фонетикой (у слова есть звучание), грамматикой (у слова есть формы) и стилистикой (слово бывает нейтральным, книжным, разговорным)."],[17,"Слово — основная единица языка. Почему именно слово, а не звук или морфема? Потому что слово — самая маленькая единица, которая называет что-то и может употребляться самостоятельно. Морфема -er сама ничего не называет, а слово teacher — называет."],[18,"Признаки слова:"],[19,"у него есть звуковая форма и значение, и они связаны;"],[20,"у него есть грамматические формы (go — goes — went — gone), и все они — одно слово;"],[21,"оно цельное: внутрь слова нельзя ничего вставить (blackboard, но не black big board);"],[22,"оно подвижно в предложении и может быть отдельным высказыванием («Yes.», «Fire!»)."],[23,"Точного определения слова, которое подходит для всех языков, нет — это известная проблема. Чаще всего цитируют определение: слово — это единица речи, которая служит для общения, имеет звуковую форму и значение, может грамматически изменяться и отличается формальной и смысловой цельностью."]],"blocks":[{"id":"p25","en":"Lexicology is a branch of linguistics that studies words and the vocabulary of a language. The term comes from two Greek words: lexis (word) and logos (learning). Lexicology is closely connected with phonetics, grammar, stylistics and the history of the language."},{"id":"p26","en":"The word is the basic unit of the language. It is the smallest unit that can name things and be used on its own. A morpheme also has meaning, but it cannot be used independently: -er means nothing alone, while teacher is a full word."},{"id":"p27","en":"The main features of the word are: it has a sound form and a meaning; it has a system of grammatical forms, for example go, goes, went, gone; it has semantic and structural unity, so we cannot insert anything inside it; and it has positional mobility in the sentence."},{"id":"p28","en":"There is no universal definition of the word. A common definition says that the word is a unit of speech which serves the purposes of human communication, has a sound form and a meaning, can be used grammatically and is characterized by formal and semantic unity."}],"heading":"Вопрос 1. The word as the basic unit of the language","theme":"Тема 1. Лексикология как раздел лингвистики. Слово. Словарный состав","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":1,"title":"The systemic character of the English vocabulary. The volume of the English vocabulary","num":2,"notes":[[33,"Словарный состав — это не просто длинный список слов, а система: слова связаны между собой и влияют друг на друга. Если в язык приходит новое слово, оно может «потеснить» старое. Например, когда из французского пришло animal, родное слово deer (раньше — «любое животное») сузилось до значения «олень»."],[34,"Связи бывают двух видов:"],[35,"синтагматические — слова стоят рядом в речи и сочетаются: a red rose, to make a decision;"],[36,"парадигматические — слова связаны в системе языка, даже без текста: синонимы (big — large), антонимы (hot — cold), родо-видовые (flower — rose), словообразовательные гнёзда (work — worker — workable)."],[37,"В словаре есть ядро и периферия. Ядро — основной словарный фонд (basic word stock): самые частые и устойчивые слова (house, water, go, good, mother), в основном исконные. Периферия — термины, архаизмы, сленг, неологизмы."],[38,"Объём словаря английского языка огромный: в большом Оксфордском словаре (OED) — около 600 000 слов, а с терминами язык насчитывает, по разным оценкам, около миллиона слов. Обычный образованный человек активно использует только малую часть — несколько десятков тысяч слов. Словарь постоянно меняется: появляются новые слова, старые уходят."]],"blocks":[{"id":"p40","en":"The English vocabulary is not a simple list of words but an adaptive system. All words are connected with each other, and a change in one part of the system influences other parts. For example, after the French word animal was borrowed, the native word deer, which used to mean any animal, narrowed its meaning."},{"id":"p41","en":"Words are connected by two types of relations. Syntagmatic relations are relations between words in speech, in a linear sequence, for example to make a decision. Paradigmatic relations are relations between words in the vocabulary system: synonyms, antonyms, hyponyms, lexico-semantic groups and word-families."},{"id":"p42","en":"The vocabulary has a centre and a periphery. The centre is the basic word stock: frequent, stable, mostly native words such as house, water, go, good. The periphery includes terms, archaisms, slang and neologisms."},{"id":"p43","en":"The volume of the English vocabulary is very large. The Oxford English Dictionary contains about 600,000 words, and together with special terms the vocabulary is estimated at about one million words. An individual speaker uses only a small part of it. The vocabulary is constantly changing: new words appear and some words become obsolete."}],"heading":"Вопрос 2. The systemic character of the English vocabulary. The volume of the English vocabulary","theme":"Тема 1. Лексикология как раздел лингвистики. Слово. Словарный состав","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":2,"title":"The etymological background of the English vocabulary. Native words in English","num":3,"notes":[[51,"Этимология изучает происхождение слов. Главный факт про английский: исконных слов в нём только около 30%, а примерно 70% — заимствования (из латыни, французского, скандинавских языков и др.). Но исконные слова — самые частые: почти любой текст на 80% состоит из них."],[52,"Исконные (native) слова делятся на три слоя по «возрасту»:"],[53,[["Слой","Что это","Примеры"],["Индоевропейский","слова, общие почти для всех европейских языков, включая русский","mother, brother, son, water, sun, moon, two, three, night"],["Общегерманский","слова, общие для германских языков (немецкий, шведский, голландский)","hand, house, summer, winter, green, bring, sing"],["Собственно английский","появились уже в самом английском (после V века)","bird, boy, girl, lady, lord, woman"]]],[54,"Признаки исконных слов: они обычно односложные, очень частые, многозначные (у go или take десятки значений), от них образуется много новых слов, и они входят во множество устойчивых выражений."]],"blocks":[{"id":"p56","en":"Etymology studies the origin of words. The English vocabulary consists of two main groups of words: native words and borrowings. Native words make up only about 30% of the vocabulary, while about 70% are borrowings. However, native words are the most frequent ones and form the basis of any English text."},{"id":"p57","en":"A native word is a word which belongs to the original English word stock. Native words are divided into three groups. The first group is the Indo-European element: words common to most Indo-European languages, such as mother, water, sun, two, three. The second group is the Common Germanic element: words common to Germanic languages, such as hand, house, summer, green. The third group is English proper: words that appeared in English itself, such as bird, boy, girl, lady, lord."},{"id":"p58","en":"Native words have special features. They are usually monosyllabic, highly frequent and polysemantic. They have great word-building ability and are used in many phraseological units. That is why they form the basic word stock of English."}],"heading":"Вопрос 3. The etymological background of the English vocabulary. Native words in English","theme":"Тема 2. Этимология английского словарного состава","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":2,"title":"Borrowings. Assimilation. International words, translation loans, etymological doublets. Folk etymology","num":4,"notes":[[63,"Заимствование (borrowing, loan word) — слово, взятое из другого языка. Английский заимствовал так много из-за своей истории: римляне, викинги, нормандское завоевание, колонии."],[64,"Главные группы заимствований:"],[65,[["Источник","Когда и почему","Примеры"],["Кельтские","от коренного населения Британии","в основном названия мест: London, Thames, Kent, Avon"],["Латинские","3 волны: римская торговля, христианство (VI–VII вв.), Возрождение (XV–XVI вв.)","street, wall, wine, cheese; priest, school, candle; major, minor, exterior"],["Скандинавские","набеги викингов, VIII–XI вв.","they, them, their, sky, skin, take, call, get, ill, ugly"],["Французские","нормандское завоевание 1066 г.: французы стали правящим классом","government, parliament, court, judge, army, beef, pork, mutton; позже ballet, café, garage"],["Другие","итальянский, испанский, русский и др.","piano, opera; tomato, potato; sputnik, steppe, tsar"]]],[66,"Важно различать источник и происхождение заимствования. Источник — язык, из которого слово непосредственно взято. Происхождение — язык, где слово возникло. Например, table пришло из французского (источник), но корни у него латинские (происхождение)."],[67,"Ассимиляция — «привыкание» слова к английскому языку: оно начинает произноситься по-английски, изменяться по английским правилам и может поменять значение. Степени ассимиляции:"],[68,"полностью ассимилированные — уже не отличишь от родных: street, cheese, sport, take;"],[69,"частично ассимилированные — сохраняют что-то чужое: phenomenon — phenomena (чужое мн. число), ballet (непроизносимое t);"],[70,"неассимилированные (варваризмы) — остаются иностранными: ad hoc, vice versa, déjà vu, coup d'état."],[71,"Ещё несколько понятий:"],[72,"Интернациональные слова — одинаковые во многих языках, обычно о науке, политике, культуре: telephone, radio, democracy, theatre, sport."],[73,"Кальки (translation loans) — слово переводится по частям: masterpiece (с нем. Meisterstück), superman (с нем. Übermensch), wall newspaper (с рус. «стенгазета»)."],[74,"Этимологические дублеты — два слова одного происхождения, пришедшие разными путями и ставшие разными словами: shirt (исконное) — skirt (скандинавское); shade — shadow; canal — channel; триплет hospital — hostel — hotel."],[75,"Народная этимология — люди переделывают непонятное чужое слово так, чтобы оно было похоже на знакомое: asparagus → sparrow-grass, франц. écrevisse → crayfish (хотя это не рыба), brydguma (др.-англ. «мужчина невесты») → bridegroom."]],"blocks":[{"id":"p77","en":"A borrowing, or a loan word, is a word taken from another language. About 70% of the English vocabulary are borrowings. This is explained by the history of England: the Roman influence, the spread of Christianity, the Scandinavian invasion and the Norman Conquest."},{"id":"p78","en":"The main groups of borrowings are Celtic, Latin, Scandinavian and French. Celtic borrowings are mostly place names, such as London and Thames. Latin words came in three periods, for example street, wine, priest, school, major. Scandinavian borrowings are very close to native words, for example they, sky, take, call, ill. French borrowings came after the Norman Conquest of 1066 and are connected with government, law and the army: parliament, court, judge, army. There are also borrowings from Italian, Spanish, Russian and other languages."},{"id":"p79","en":"We must distinguish between the source and the origin of a borrowing. The source is the language from which the word was directly taken. The origin is the language in which the word first appeared. For example, table was borrowed from French, but its origin is Latin."},{"id":"p80","en":"Assimilation is the process of adapting a borrowed word to the phonetic, grammatical and semantic system of English. According to the degree of assimilation, borrowings can be completely assimilated, like street or sport, partially assimilated, like phenomenon with its plural phenomena, and non-assimilated, which are called barbarisms, like vice versa or déjà vu."},{"id":"p81","en":"International words are words used in many languages with the same meaning, for example telephone, radio, democracy. Translation loans are words formed by translating a foreign word part by part, for example masterpiece from German Meisterstück. Etymological doublets are two words of the same origin that came into English by different ways, for example shirt and skirt, shade and shadow. Folk etymology is the change of an unfamiliar word to make it look like a familiar one, for example asparagus became sparrow-grass."}],"heading":"Вопрос 4. Borrowings. Assimilation. International words, translation loans, etymological doublets. Folk etymology","theme":"Тема 2. Этимология английского словарного состава","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":3,"title":"The morphological structure of English words. Types of morphemes. Types of words. Morphemic and derivational analysis","num":5,"notes":[[89,"Морфема — самая маленькая значимая часть слова. Её уже нельзя разделить так, чтобы осталось значение. В слове un-friend-ly три морфемы: un- (отрицание), friend (друг), -ly (признак)."],[90,"Типы морфем можно запомнить по трём «осям»:"],[91,"По роли в слове:"],[92,"корень (root) — главная часть с основным значением: friend, teach;"],[93,"аффикс (affix) — дополнительная часть: префикс стоит перед корнем (un-, re-, dis-), суффикс — после (-er, -ness, -ly)."],[94,"По функции аффикса:"],[95,"словообразовательные (derivational) — делают новое слово: teach → teacher;"],[96,"словоизменительные (inflectional) — делают форму того же слова: teach → teaches, taught."],[97,"По самостоятельности:"],[98,"свободные (free) — могут быть отдельным словом: friend, book;"],[99,"связанные (bound) — только в составе слова: -ness, un-, -ly;"],[100,"полусвободные (semi-bound) — иногда слово, иногда часть слова: -man в postman, -ful в handful."],[101,"Типы слов по строению:"],[102,[["Тип","Строение","Примеры"],["Корневые (simple)","только корень","boy, table, go"],["Производные (derived)","корень + аффикс","teacher, unhappy, kindness"],["Сложные (compound)","два и более корня","blackboard, sunflower"],["Сложнопроизводные (compound-derived)","два корня + аффикс","blue-eyed, broad-shouldered, left-hander"]]],[103,"Два вида анализа — их часто путают:"],[104,"Морфемный анализ отвечает на вопрос «из каких частей состоит слово?» Делим слово на морфемы, обычно методом непосредственно составляющих (делим пополам, потом ещё пополам): ungentlemanly → un- / gentlemanly → gentleman / -ly → gentle / man. Итого 4 морфемы."],[105,"Словообразовательный анализ отвечает на вопрос «от чего и как образовано слово?» Ищем основу, от которой слово сделано, и способ: unmanly = un- + manly (префиксация), а не unman + -ly, потому что unmanly значит «не мужественный»."]],"blocks":[{"id":"p107","en":"The morpheme is the smallest meaningful unit of language. It cannot be divided into smaller meaningful parts. For example, the word unfriendly consists of three morphemes: un-, friend and -ly."},{"id":"p108","en":"Morphemes are classified in several ways. According to their role, they are divided into roots and affixes. The root carries the main lexical meaning of the word. Affixes are divided into prefixes, which stand before the root, and suffixes, which stand after it. According to their function, affixes are derivational, which form new words (teach — teacher), and inflectional, which form grammatical forms of the same word (teach — teaches). According to their ability to be used independently, morphemes are free (book), bound (-ness, un-) and semi-bound (-man in postman)."},{"id":"p109","en":"According to their morphological structure, English words are divided into four types. Simple words consist of one root, like boy or table. Derived words consist of a root and one or more affixes, like teacher or unhappy. Compound words consist of two or more roots, like blackboard. Compound-derived words consist of two roots and an affix, like blue-eyed."},{"id":"p110","en":"There are two types of analysis. Morphemic analysis divides a word into its morphemes; it is usually done by the method of immediate constituents, step by step. For example, ungentlemanly consists of four morphemes: un-, gentle, man, -ly. Derivational analysis shows how the word was formed: it finds the derivational base and the means of word-building. For example, unmanly is formed from manly with the help of the prefix un-."}],"heading":"Вопрос 5. The morphological structure of English words. Types of morphemes. Types of words. Morphemic and derivational analysis","theme":"Тема 3. Морфологическая структура английского слова","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":4,"title":"Wordbuilding means in English: affixation, conversion, composition, shortening, minor types","num":6,"notes":[[118,"Словообразование — это способы, которыми из существующих слов делаются новые. Главных способов четыре, плюс несколько второстепенных."],[119,"1. Аффиксация — добавляем приставку или суффикс."],[120,"Суффиксация: существительные -er, -ness, -ment, -tion, -ity (teacher, kindness); прилагательные -ful, -less, -able, -ous (useful, readable); глаголы -ize, -en, -ify (modernize, widen); наречия -ly (quickly)."],[121,"Префиксация: un-, dis-, re-, mis-, over-, pre- (unhappy, rewrite, misunderstand, overeat)."],[122,"Аффиксы бывают продуктивные (по ним сейчас делают новые слова: -er, -ness, un-, re-) и непродуктивные (больше не используются для новых слов: -th в warmth, length)."],[123,"2. Конверсия — слово переходит в другую часть речи без всяких аффиксов, меняется только набор грамматических форм (парадигма): water (вода) → to water (поливать), hand → to hand (передать), to look → a look, rich → the rich. Это самый характерный способ для английского: в нём мало окончаний и много коротких слов, поэтому слову легко «перейти» в другую часть речи."],[124,"3. Словосложение (composition) — соединяем две основы в одно слово."],[125,"Нейтральные — просто соединены: blackboard, sunflower;"],[126,"морфологические — с соединительной гласной: Anglo-Saxon, handicraft;"],[127,"синтаксические — целое словосочетание стало словом: forget-me-not, mother-in-law, merry-go-round."],[128,"По отношениям частей: сочинительные (части равны: actor-manager, secretary-typist) и подчинительные (одна часть главная: stone-wall — стена из камня)."],[129,"Как отличить сложное слово от словосочетания: по ударению ('blackbird «дрозд» — black 'bird «чёрная птица»), по написанию (слитно или через дефис) и по единому значению."],[130,"4. Сокращение (shortening)"],[131,"Усечение (clipping) — отрезаем часть слова: конец (lab ← laboratory, exam, doc), начало (phone ← telephone, plane), середину (maths) или и то и другое (flu ← influenza, fridge ← refrigerator)."],[132,"Аббревиатуры: графические — только на письме (Mr, Dr, e.g., etc.); инициальные — читаются по буквам (BBC, USA); акронимы — читаются как слово (NATO, UNESCO, laser, radar)."],[133,"5. Второстепенные способы (minor types)"],[134,"Звукоподражание (sound imitation): buzz, cuckoo, bang, mew;"],[135,"Редупликация (повтор): goody-goody, chit-chat, ping-pong, walkie-talkie;"],[136,"Обратное словообразование (back-formation) — «отрезаем» то, что приняли за суффикс: beggar → to beg, editor → to edit, babysitter → to babysit;"],[137,"Словослияние (blending): smoke + fog = smog, breakfast + lunch = brunch, motor + hotel = motel;"],[138,"Чередование звуков: food — feed, blood — bleed; и смена ударения: 'import (сущ.) — im'port (глаг.)."]],"blocks":[{"id":"p140","en":"Word-building is the process of creating new words from the material available in the language. The main types of word-building in English are affixation, conversion, composition and shortening. There are also minor types."},{"id":"p141","en":"Affixation is the formation of new words by adding affixes to a stem. It includes suffixation, for example teacher, kindness, useful, and prefixation, for example unhappy, rewrite, misunderstand. Affixes can be productive, which are used to form new words today, like -er or re-, and non-productive, like -th in warmth."},{"id":"p142","en":"Conversion is the formation of a new word by changing its paradigm and part of speech without adding any affix. For example, water — to water, hand — to hand, to look — a look. Conversion is very productive in English because English has few inflections and many monosyllabic words."},{"id":"p143","en":"Composition is the formation of a new word by joining two or more stems. Compounds can be neutral (blackboard), morphological, with a linking vowel (Anglo-Saxon), and syntactic, formed from a phrase (forget-me-not). According to the relations between their parts, compounds are coordinative (actor-manager) and subordinative (stone-wall). A compound differs from a free phrase in stress, spelling and meaning: a 'blackbird is a kind of bird, but a black 'bird is any bird of black colour."},{"id":"p144","en":"Shortening includes clipping and abbreviation. Clipping means cutting off part of a word: lab, phone, flu. Abbreviations can be graphical (Mr, e.g.), initial, read letter by letter (BBC), or acronyms, read as a word (NATO, laser)."},{"id":"p145","en":"The minor types of word-building are sound imitation (buzz, cuckoo), reduplication (chit-chat, ping-pong), back-formation (to beg from beggar), blending (smog, brunch), sound interchange (food — feed) and distinctive stress ('import — im'port)."}],"heading":"Вопрос 6. Wordbuilding means in English: affixation, conversion, composition, shortening, minor types","theme":"Тема 4. Способы словообразования","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":5,"title":"Semasiology. The semantic structure of the word. Types of lexical meaning. Motivation. Semantic analysis","num":7,"notes":[[153,"Семасиология — раздел лексикологии, который изучает значение слов."],[154,"Чтобы понять, что такое значение, используют семантический треугольник: у слова есть (1) звуковая форма — [teɪbl]; (2) понятие (concept) — наше общее представление «стол — мебель с плоской поверхностью на ножках»; (3) референт (referent) — реальный предмет, конкретный стол. Значение — это связь между звуковой формой и понятием, через которую слово указывает на предметы."],[155,"Типы значения:"],[156,"Грамматическое — общее для форм разных слов: boys, tables, books — все значат «много» (множественное число); worked, played — прошедшее время."],[157,"Лексическое — индивидуальное значение конкретного слова, одинаковое во всех его формах: go, goes, went — всё это «идти»."],[158,"Лексико-грамматическое — значение части речи: все существительные значат «предмет», все глаголы — «действие»."],[159,"Лексическое значение состоит из двух частей:"],[160,"Денотативное (denotational) — основное, «словарное» содержание: что называет слово. У horse и steed одно и то же: «лошадь»."],[161,"Коннотативное (connotational) — дополнительные оттенки: эмоция (doggie — ласково), оценка (notorious — «печально известный», плохо), интенсивность (adore сильнее, чем love), стиль (steed — поэтическое, horse — нейтральное)."],[162,"Мотивированность — можно ли понять, почему слово так называется:"],[163,"фонетическая — звук похож на значение: buzz, cuckoo;"],[164,"морфологическая — значение понятно из частей: teacher = тот, кто учит; rethink = подумать снова;"],[165,"семантическая — переносное значение понятно из прямого: компьютерная mouse похожа на мышь;"],[166,"немотивированные слова: table, boy — почему так, не объяснить."],[167,"Методы семантического анализа:"],[168,"Компонентный — раскладываем значение на мелкие признаки (семы): woman = человек + взрослый + женский пол; girl = человек + не взрослый + женский пол."],[169,"Контекстуальный — определяем значение по окружению: a bright room (светлая) и a bright student (умный)."],[170,"Лексико-семантический (дефиниционный) — изучаем значение по словарным определениям и через связи слова с близкими по смыслу словами (синонимами, антонимами, тематической группой)."]],"blocks":[{"id":"p172","en":"Semasiology is a branch of lexicology which studies the meaning of words. The relation between the word and its meaning is often shown with the help of the semantic triangle: the sound form of the word, the concept (our general idea of the thing) and the referent (the real object). Meaning is the connection between the sound form and the concept."},{"id":"p173","en":"There are three types of meaning. Grammatical meaning is common to word-forms of different words, for example the meaning of plurality in boys, tables, books. Lexical meaning is the individual meaning of a word, which is the same in all its forms: go, goes, went. Lexico-grammatical meaning is the meaning of a part of speech, for example the meaning of thingness in all nouns."},{"id":"p174","en":"Lexical meaning has two components. The denotational component expresses the main conceptual content of the word, what the word names. The connotational component expresses additional shades: emotive charge, evaluation, intensity and stylistic reference. For example, horse and steed have the same denotational meaning, but steed is poetic."},{"id":"p175","en":"Motivation is the relationship between the form of a word and its meaning. Motivation can be phonetic (buzz), morphological (teacher, rethink) or semantic, when a figurative meaning is connected with the direct one (computer mouse). Many words, like table, are non-motivated."},{"id":"p176","en":"The main methods of semantic analysis are componential, contextual and lexico-semantic. Componential analysis divides a meaning into smallest components called semes, for example woman = human + adult + female. Contextual analysis defines the meaning of a word by its context: a bright room and a bright student. Lexico-semantic analysis studies meaning through dictionary definitions and the relations of a word with semantically close words."}],"heading":"Вопрос 7. Semasiology. The semantic structure of the word. Types of lexical meaning. Motivation. Semantic analysis","theme":"Тема 5. Семасиология. Значение слова. Полисемия","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":5,"title":"Polysemy. Semantic change and its causes. Specialization, generalization, elevation and degradation of meaning","num":8,"notes":[[181,"Полисемия (многозначность) — у одного слова несколько связанных значений. Table: 1) стол; 2) еда на столе (keep a good table); 3) люди за столом (the whole table laughed); 4) таблица. Все значения связаны с исходным."],[182,"Все значения слова вместе образуют его семантическую структуру. Каждое отдельное значение называется лексико-семантическим вариантом (ЛСВ). Значения бывают основные (прямые) и второстепенные (переносные), центральные (частые) и периферийные (редкие)."],[183,"Почему значения меняются:"],[184,"Внеязыковые причины — меняется жизнь: pen раньше значило «перо птицы», теперь — «ручка»; car — «повозка», теперь — «автомобиль»; mouse — «компьютерная мышь»."],[185,"Языковые причины: эллипсис (сокращение сочетания до одного слова: a daily newspaper → a daily); появление синонима (после заимствования animal слово deer сузилось до «олень»)."],[186,"Как меняется значение (механизм):"],[187,"Метафора — перенос по сходству: the foot of a hill, the neck of a bottle, a fox (о хитром человеке)."],[188,"Метонимия — перенос по смежности (связи): the House (= члены парламента), to drink a glass, read Shakespeare (его произведения)."],[189,"Результаты изменения — четыре процесса:"],[190,[["Процесс","Что происходит","Примеры"],["Сужение (specialization)","значение становится уже","deer: любое животное → олень; meat: любая еда → мясо; girl: любой ребёнок → девочка"],["Расширение (generalization)","значение становится шире","to arrive: причалить к берегу → прибыть куда угодно; bird: птенец → любая птица; holiday: святой день → выходной"],["Улучшение (elevation)","значение становится «лучше»","knight: слуга, мальчик → рыцарь; minister: слуга → министр; nice: глупый → приятный"],["Ухудшение (degradation)","значение становится «хуже»","villain: крестьянин → злодей; silly: счастливый, блаженный → глупый; knave: мальчик → мошенник"]]]],"blocks":[{"id":"p192","en":"Polysemy is the ability of a word to have several related meanings. For example, table means a piece of furniture, the food on it, the people sitting at it and a list of figures. All these meanings are connected with each other. The semantic structure of a polysemantic word is the system of its meanings. Each meaning is called a lexico-semantic variant. We distinguish primary and secondary meanings, direct and figurative meanings, central and peripheral meanings."},{"id":"p193","en":"The meaning of a word can change. The causes of semantic change are extralinguistic and linguistic. Extralinguistic causes are changes in life and society: pen used to mean a bird's feather, now it is a writing tool. Linguistic causes include ellipsis, like a daily from a daily newspaper, and the appearance of a new synonym, like animal, which narrowed the meaning of deer."},{"id":"p194","en":"The nature of semantic change is based on association. Metaphor is a transfer of meaning based on similarity: the foot of a hill. Metonymy is a transfer of meaning based on contiguity, or a real connection between things: the House meaning the members of Parliament."},{"id":"p195","en":"The results of semantic change are specialization, generalization, elevation and degradation. Specialization is the narrowing of meaning: deer once meant any animal. Generalization is the broadening of meaning: to arrive once meant to come to the shore. Elevation is the improvement of meaning: knight once meant a servant boy. Degradation is the worsening of meaning: villain once meant a farm worker, and now it means a criminal."}],"heading":"Вопрос 8. Polysemy. Semantic change and its causes. Specialization, generalization, elevation and degradation of meaning","theme":"Тема 5. Семасиология. Значение слова. Полисемия","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":6,"title":"Paradigmatic relations of English words. Homonyms. Synonyms. Antonyms. Hyponyms. Paronyms. Euphemisms","num":9,"notes":[[203,"Парадигматические отношения — это связи слов в системе языка, а не в конкретном предложении: слова похожи или противопоставлены по форме или смыслу. Сюда относятся все группы ниже."],[204,"Омонимы — слова, которые звучат и/или пишутся одинаково, но значения у них совсем разные и не связаны. Важно: в полисемии значения связаны (одно слово), у омонимов — нет (разные слова)."],[205,[["Тип","Что совпадает","Примеры"],["Полные (absolute)","и звучание, и написание","bank (берег) — bank (банк); ball (мяч) — ball (бал); seal (тюлень) — seal (печать)"],["Омофоны (homophones)","только звучание","night — knight, write — right, sea — see"],["Омографы (homographs)","только написание","lead [li:d] вести — lead [led] свинец; tear [tɪə] слеза — tear [teə] рвать; bow"]]],[206,"Откуда берутся омонимы: звуки разных слов совпали со временем (night — knight); заимствование (fair «честный» — исконное, fair «ярмарка» — из французского); конверсия (water — to water); сокращение (fan ← fanatic и fan «вентилятор»); значения одного слова «фцчум» так далеко, что связь потерялась."],[207,"Синонимы — слова одной части речи с близким значением, которые отличаются оттенками, эмоциональной окраской или стилем. В синонимическом ряду есть доминанта — самое нейтральное, общее слово: look — glance, stare, gaze, peep."],[208,"Идеографические — разные оттенки смысла: look (просто смотреть) — stare (пристально, долго) — glance (бегло);"],[209,"Стилистические — разный стиль: begin (нейтр.) — commence (книжн.); father — dad;"],[210,"Абсолютные — полностью совпадают, бывают редко, в основном среди терминов: noun — substantive."],[211,"Источники синонимов: заимствования (begin — commence), диалекты, эвфемизмы, фразовые глаголы (give up — abandon)."],[212,"Антонимы — слова одной части речи с противоположным значением."],[213,"корневые (разные корни): old — young, hot — cold;"],[214,"словообразовательные (с отрицательным аффиксом): happy — unhappy, honest — dishonest, useful — useless."],[215,"По значению: контрарные — есть середина (hot — warm — cool — cold); контрадикторные — середины нет (dead — alive, married — single); конверсивы — одна ситуация с двух сторон (buy — sell, give — receive)."],[216,"Гипонимы — отношения «род — вид». Общее слово — гипероним (flower), более конкретные — гипонимы (rose, tulip, daisy). Гипонимы одного уровня между собой — согипонимы."],[217,"Паронимы — слова, похожие по звучанию и написанию, но разные по значению, их часто путают: affect — effect, economic (экономический) — economical (экономный), historic (исторически важный) — historical (относящийся к истории), complement — compliment, adopt — adapt."],[218,"Эвфемизмы — мягкие слова вместо грубых, неприятных или запретных: to pass away (= to die), restroom (= toilet), senior citizen (= old person), to let somebody go (= to fire), in the family way (= pregnant)."]],"blocks":[{"id":"p220","en":"Paradigmatic relations are relations between words in the vocabulary system, outside the context. They are based on similarity or opposition of form or meaning. They include homonymy, synonymy, antonymy, hyponymy and paronymy."},{"id":"p221","en":"Homonyms are words which are identical in sound or spelling, or both, but different in meaning, and their meanings are not connected. This is the difference between homonymy and polysemy. According to Skeat's classification, there are perfect homonyms, identical in sound and spelling (bank — bank, ball — ball); homophones, identical in sound only (night — knight, write — right); and homographs, identical in spelling only (lead [li:d] — lead [led]). The main sources of homonymy are phonetic changes, borrowing, conversion, shortening and the split of polysemy."},{"id":"p222","en":"Synonyms are words of the same part of speech which have similar meanings but differ in shades of meaning, connotation or style. Each synonymic group has a dominant, the most neutral word: look in the group look, glance, stare, gaze. Synonyms can be ideographic, which differ in shades of meaning (look — stare), stylistic, which differ in style (begin — commence), and absolute, which are very rare (noun — substantive)."},{"id":"p223","en":"Antonyms are words of the same part of speech with opposite meanings. Structurally, they can be root antonyms (old — young) and derivational antonyms (happy — unhappy). Semantically, they can be contrary, with intermediate members (hot — warm — cool — cold), contradictory, without intermediate members (dead — alive), and conversive (buy — sell)."},{"id":"p224","en":"Hyponymy is a relation between a general word and more specific words. The general word is a hyperonym, for example flower, and the specific words are hyponyms: rose, tulip, daisy."},{"id":"p225","en":"Paronyms are words that are similar in sound and spelling but different in meaning, so people often confuse them: affect — effect, economic — economical. Euphemisms are mild or polite words used instead of rude or unpleasant ones: to pass away instead of to die, restroom instead of toilet."}],"heading":"Вопрос 9. Paradigmatic relations of English words. Homonyms. Synonyms. Antonyms. Hyponyms. Paronyms. Euphemisms","theme":"Тема 6. Парадигматические отношения слов","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":7,"title":"Free word-combinations and phraseological units. Set expression vs free word combination and vs word. Classification. Features of unity and stability","num":10,"notes":[[233,"Свободное словосочетание — мы составляем его сами в момент речи. Каждое слово сохраняет своё значение, и слова можно свободно заменять: to read a book / a letter / a newspaper. Значение = сумма значений слов."],[234,"Фразеологическая единица (устойчивое выражение, set expression) — готовое сочетание, которое мы не составляем, а берём из памяти целиком. Слова в нём заменить нельзя, а значение часто не равно сумме слов: to kick the bucket = умереть (а не «пнуть ведро»); red tape = бюрократия; to pull somebody's leg = подшучивать."],[235,"Сравнение с другими единицами:"],[236,[["","Сходство","Различие"],["Фразеологизм и свободное словосочетание","оба состоят из нескольких отдельных слов","фразеологизм устойчив, воспроизводится готовым, часто имеет переносное (идиоматическое) значение"],["Фразеологизм и слово","оба воспроизводятся готовыми, выражают одно понятие, в предложении работают как одно целое; часто фразеологизм = одно слово (to make up one's mind = to decide)","слово цельное, а фразеологизм состоит из нескольких отдельных слов"]]],[237,"Проблема классификации. Единой классификации нет, потому что фразеологизмы можно делить по разным признакам. Главные:"],[238,"Семантическая (В. В. Виноградов) — по степени мотивированности (насколько понятен смысл из слов):"],[239,"фразеологические сращения (fusions) — смысл совсем не выводится из слов: to kick the bucket, red tape, to show the white feather (струсить);"],[240,"фразеологические единства (unities) — смысл понятен через образ, метафору: to wash one's dirty linen in public, to play the first fiddle, to know which side one's bread is buttered;"],[241,"фразеологические сочетания (combinations) — одно слово в прямом значении, другое — в ограниченном: to make an attempt, to pay attention, bosom friend."],[242,"Структурная (А. И. Смирницкий) — по строению и части речи: глагольные (to take care), именные (a dark horse), адъективные (as cool as a cucumber), наречные (by heart)."],[243,"Функциональная (А. В. Кунин) — по роли в общении: номинативные (называют: a dark horse), коммуникативные (целое высказывание — пословицы: Rome was not built in a day), междометные (My God! Good gracious!)."],[244,"Что делает фразеологизмы устойчивыми и цельными:"],[245,"рифма: fair and square, by hook or by crook, willy-nilly;"],[246,"аллитерация (повтор начальных звуков): safe and sound, part and parcel, as busy as a bee;"],[247,"повтор: by and by, through and through;"],[248,"архаизмы внутри выражения: kith and kin, at one's beck and call;"],[249,"образность (метафора): it rains cats and dogs;"],[250,"ритм и постоянный порядок слов (bread and butter, а не butter and bread)."]],"blocks":[{"id":"p252","en":"In a free word-combination each word keeps its own meaning, and words can be freely substituted: to read a book, to read a letter. The meaning of the combination is the sum of the meanings of its parts."},{"id":"p253","en":"A phraseological unit, or a set expression, is a stable word-group which is reproduced in speech ready-made. Its components cannot be freely substituted, and its meaning is often idiomatic, that is, it cannot be deduced from the meanings of its parts: to kick the bucket means to die, red tape means bureaucracy."},{"id":"p254","en":"A set expression is similar to a free word-combination because both consist of separate words. But it differs from it in stability, reproducibility and idiomaticity. A set expression is similar to a word because both are reproduced ready-made, express one notion and function as one unit in the sentence; often it can be replaced by one word: to make up one's mind = to decide. But a word is structurally one unit, while a set expression consists of several words."},{"id":"p255","en":"There is no single classification of phraseological units. The semantic classification by Vinogradov is based on the degree of motivation. Phraseological fusions are completely non-motivated (to kick the bucket). Phraseological unities are motivated through a metaphor (to play the first fiddle). Phraseological combinations contain one word used in a limited meaning (to pay attention, bosom friend). There are also a structural classification by Smirnitsky, based on the part of speech (verbal, nominal, adjectival, adverbial units), and a functional classification by Koonin, which divides units into nominative, communicative (proverbs) and interjectional."},{"id":"p256","en":"The unity and stability of set expressions are supported by rhyme (fair and square), alliteration (safe and sound), repetition (by and by), archaic words (kith and kin), imagery (it rains cats and dogs), rhythm and fixed word order."}],"heading":"Вопрос 10. Free word-combinations and phraseological units. Set expression vs free word combination and vs word. Classification. Features of unity and stability","theme":"Тема 7. Фразеология","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":8,"title":"The system of stylistic differentiation. Neutral words. Standard English vocabulary. General and special literary-bookish vocabulary","num":11,"notes":[[264,"Слова различаются тем, где и с кем их уместно употреблять. Одно и то же можно сказать по-разному: kid (разг.) — child (нейтр.) — infant (книжн.). Вся лексика делится на слои (по И. Р. Гальперину):"],[265,"Стандартная лексика (Standard English vocabulary) — её используют все образованные люди:"],[266,"нейтральные слова — центр, подходят для любой ситуации;"],[267,"общелитературные (книжные) слова;"],[268,"общеразговорные слова."],[269,"Нестандартная лексика:"],[270,"специальная книжная: термины, поэтизмы, архаизмы, варваризмы, литературные неологизмы;"],[271,"специальная разговорная: сленг, жаргонизмы, профессионализмы, диалектизмы, вульгаризмы."],[272,"Запомнить можно по тройкам слов: kid — child — infant, dad — father — parent, go on — continue — proceed, start — begin — commence."],[273,"Нейтральные слова — без стилистической окраски, понятны и уместны везде: begin, child, house, go, father. Это основа словаря, чаще всего короткие и исконные."],[274,"Общелитературная (книжная) лексика — используется в основном в письменной и официальной речи: commence, infant, residence, proceed, approximately, endeavour. Часто латинского или французского происхождения."],[275,"Специальная книжная лексика — узкие, «особые» книжные слова:"],[276,"термины — слова науки и профессии с точным значением: phoneme, molecule, hypotenuse;"],[277,"поэтизмы — слова поэзии: steed (конь), maiden (дева), morn (утро), oft (часто);"],[278,"архаизмы — устаревшие слова для существующих вещей: thou (ты), thee, hath, brethren;"],[279,"историзмы — названия исчезнувших вещей: knight, musket;"],[280,"варваризмы и иностранные слова — неосвоенные заимствования: bon mot, en route, alma mater;"],[281,"литературные неологизмы — новые слова, придуманные авторами."]],"blocks":[{"id":"p283","en":"The English vocabulary is not stylistically homogeneous. Words differ in the sphere and situation of their use. For example, kid, child and infant have the same meaning, but child is neutral, kid is colloquial and infant is bookish."},{"id":"p284","en":"According to Galperin's classification, the vocabulary is divided into standard and non-standard layers. Standard English vocabulary is used by all educated speakers and includes neutral words, common literary words and common colloquial words. Non-standard vocabulary includes special literary words and special colloquial words."},{"id":"p285","en":"Neutral words have no stylistic colouring and can be used in any situation: begin, child, house, go. They form the basis of the vocabulary and are mostly native and short."},{"id":"p286","en":"Common literary, or bookish, words are used mainly in writing and in formal speech: commence, infant, residence, proceed. Many of them are of Latin or French origin."},{"id":"p287","en":"Special literary-bookish vocabulary includes terms, which are words of science with exact meaning (phoneme, molecule); poetic words (steed, maiden, morn); archaisms, old words for things that still exist (thou, hath); historisms, names of things that no longer exist (knight, musket); barbarisms and foreign words (bon mot, en route); and literary coinages, or new words created by authors."}],"heading":"Вопрос 11. The system of stylistic differentiation. Neutral words. Standard English vocabulary. General and special literary-bookish vocabulary","theme":"Тема 8. Стилистическая дифференциация словарного состава","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":8,"title":"Informal conversational vocabulary. The problem of slang. Standard English, local dialects of English","num":12,"notes":[[292,"Общеразговорная лексика — неформальные, но вполне нормальные слова, которыми образованные люди пользуются в обычной беседе: kid, dad, chap, guy, pal, a bit, awfully, to get on, многие фразовые глаголы. Она входит в стандартный английский."],[293,"Специальная разговорная лексика — за пределами стандарта:"],[294,"сленг — очень неформальные, эмоциональные, часто «модные» и недолговечные слова: dough, bread (= money), cool, nuts (= crazy), buck (= dollar);"],[295,"жаргонизмы — «тайный» язык определённой социальной группы, непонятный посторонним: криминальный жаргон (a dip — карманник), армейский, школьный;"],[296,"профессионализмы — неформальные слова людей одной профессии: tin fish (= submarine) у моряков;"],[297,"диалектизмы — слова местных диалектов: lass (девушка), bairn (ребёнок), wee (маленький);"],[298,"вульгаризмы — грубые, неприличные слова."],[299,"Проблема сленга. У сленга нет единого определения. Одни учёные называют сленгом всю нестандартную разговорную лексику, другие — только особый эмоциональный, экспрессивный слой. Границы размыты: сленг одной группы может стать жаргоном другой, а многие сленговые слова со временем становятся нейтральными: mob, bus, fun когда-то были сленгом."],[300,"Стандартный английский и диалекты. Стандартный английский (Standard English) — официальный, «правильный» вариант языка: на нём пишут газеты, говорят на телевидении, учат в школах. Эталонное произношение в Британии — RP (Received Pronunciation). Местные диалекты — разновидности языка в определённой местности, в основном устные: в Англии выделяют северные, центральные (мидлендские) и южные диалекты; известный городской диалект — кокни (Лондон). Подробнее — в вопросе 13."]],"blocks":[{"id":"p302","en":"Informal conversational vocabulary includes common colloquial words and special colloquial words. Common colloquial words are informal words used by educated people in everyday conversation: kid, dad, chap, guy, a bit, to get on, and many phrasal verbs. They belong to Standard English."},{"id":"p303","en":"Special colloquial vocabulary is non-standard. It includes slang, jargonisms, professionalisms, dialectal words and vulgarisms. Slang words are very informal, emotional and often short-lived: bread or dough for money, nuts for crazy. Jargonisms are words of a certain social group which are not clear to outsiders, for example criminal jargon. Professionalisms are informal words used by people of one profession: tin fish for submarine. Dialectal words come from local dialects: lass, bairn, wee. Vulgarisms are rude and coarse words."},{"id":"p304","en":"The problem of slang is that there is no single definition of it. Some linguists call slang all non-standard colloquial words, while others mean only a special emotional and expressive layer. The boundaries between slang, jargon and colloquial words are not clear, and many slang words later become neutral, like mob or fun."},{"id":"p305","en":"Standard English is the official language of the country, used in the press, radio, television and education and spoken by educated people. Its standard pronunciation in Britain is Received Pronunciation. Local dialects are varieties of English used in a certain area, mostly in oral speech, for example the Northern, Midland and Southern dialects and Cockney in London."}],"heading":"Вопрос 12. Informal conversational vocabulary. The problem of slang. Standard English, local dialects of English","theme":"Тема 8. Стилистическая дифференциация словарного состава","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":9,"title":"Territorial stratification of the English vocabulary. Variants and dialects of English","num":13,"notes":[[313,"Английский язык звучит по-разному в разных местах. Главное различие — между вариантом и диалектом."],[314,[["","Вариант (variant)","Диалект (dialect)"],["Где","в целой стране","в отдельной местности, районе"],["Статус","литературная норма, есть свой стандарт","не норма, отклонение от стандарта"],["Форма","и устная, и письменная (газеты, книги, ТВ)","в основном устная"],["Примеры","британский, американский, канадский, австралийский, новозеландский, южноафриканский, индийский английский","в Англии — северные, центральные, южные диалекты; кокни (Лондон)"]]],[315,"Варианты отличаются в основном произношением, частью лексики и орфографии, немного грамматикой. Шотландский и ирландский английский иногда считают вариантами, иногда — диалектами. Примеры шотландских слов: lass (девушка), bairn (ребёнок), loch (озеро), wee (маленький), aye (да)."]],"blocks":[{"id":"p317","en":"English is spoken in many countries, so its vocabulary differs territorially. We distinguish between variants and dialects of English."},{"id":"p318","en":"A variant of English is a regional variety of the standard literary language used in a whole country. It has its own literary norm and is used both in speech and in writing. The main variants are British, American, Canadian, Australian, New Zealand, South African and Indian English. They differ mainly in pronunciation, partly in vocabulary and spelling, and slightly in grammar."},{"id":"p319","en":"A dialect is a variety of language used in a certain area of the country. It is mostly oral and does not have a literary norm. In England there are Northern, Midland and Southern dialects, and Cockney is the well-known dialect of London. Scottish English and Irish English are sometimes treated as variants and sometimes as dialects. Typical Scottish words are lass (girl), bairn (child), loch (lake) and wee (small)."}],"heading":"Вопрос 13. Territorial stratification of the English vocabulary. Variants and dialects of English","theme":"Тема 9. Территориальная дифференциация. Варианты и диалекты","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":9,"title":"Variants of English. Lexical peculiarities of English in the USA","num":14,"notes":[[324,"Американский английский — самый крупный вариант. Его лексические особенности удобно делить на группы:"],[325,"1. Разные слова для одной вещи (самая важная группа — выучи таблицу):"],[326,[["Британский (BrE)","Американский (AmE)","Значение"],["lift","elevator","лифт"],["flat","apartment","квартира"],["autumn","fall","осень"],["underground","subway","метро"],["petrol","gas(oline)","бензин"],["lorry","truck","грузовик"],["sweets","candy","конфеты"],["biscuit","cookie","печенье"],["holiday","vacation","отпуск"],["queue","line","очередь"],["film","movie","фильм"],["trousers","pants","брюки"]]],[327,"2. Одно слово — разные значения:"],[328,"first floor: BrE — второй этаж, AmE — первый этаж;"],[329,"pants: BrE — трусы, AmE — брюки;"],[330,"public school: BrE — частная элитная школа, AmE — государственная школа;"],[331,"mad: BrE — сумасшедший, AmE — сердитый."],[332,"3. Американизмы — слова для вещей и понятий, которые есть только в Америке, часто заимствованные у коренных народов, испанцев, голландцев: canyon, ranch, rodeo (из испанского), skunk, raccoon, moose, wigwam (из индейских языков), boss, cookie (из голландского)."],[333,"4. Архаизмы, сохранившиеся в США, которые в Британии устарели: fall (осень), gotten, I guess (= я думаю)."],[334,"5. Орфография (реформа Ноа Уэбстера): color — colour, center — centre, traveler — traveller, defense — defence, program — programme."]],"blocks":[{"id":"p336","en":"American English is the largest variant of English. It has a number of lexical peculiarities."},{"id":"p337","en":"First, there are different words for the same thing in British and American English: lift — elevator, flat — apartment, autumn — fall, underground — subway, petrol — gas, sweets — candy."},{"id":"p338","en":"Second, some words have different meanings in the two variants. For example, first floor in Britain means the floor above the ground floor, but in the USA it is the ground floor. Pants means underwear in Britain and trousers in the USA. A public school is a private school in Britain but a state school in America."},{"id":"p339","en":"Third, there are Americanisms proper: words for things and notions typical only of America. Many of them were borrowed from Native American languages (skunk, raccoon, moose), from Spanish (canyon, ranch, rodeo) and from Dutch (boss, cookie)."},{"id":"p340","en":"Fourth, some old English words which are archaic in Britain are still used in America, for example fall for autumn and gotten."},{"id":"p341","en":"Finally, there are spelling differences introduced by Noah Webster: color — colour, center — centre, defense — defence."}],"heading":"Вопрос 14. Variants of English. Lexical peculiarities of English in the USA","theme":"Тема 9. Территориальная дифференциация. Варианты и диалекты","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]},{"topic":10,"title":"Lexicography. Types of dictionaries. British and American lexicography. Main problems of modern lexicography","num":15,"notes":[[349,"Лексикография — раздел лексикологии, который занимается теорией и практикой составления словарей."],[350,"Типы словарей:"],[351,"Энциклопедические (описывают предметы и факты мира: Encyclopaedia Britannica) и лингвистические (описывают слова: их значения, произношение, употребление)."],[352,"Лингвистические бывают:"],[353,"одноязычные (толковые) — объясняют значения на том же языке: Oxford English Dictionary, Webster's;"],[354,"двуязычные (переводные) — дают перевод: англо-русский словарь Мюллера, Большой англо-русский словарь под ред. Гальперина, словарь Апресяна."],[355,"Общие (вся лексика) и специальные — только одна сторона: словари синонимов, фразеологические (А. В. Кунин), этимологические (W. Skeat), произносительные (Daniel Jones), словари сленга, неологизмов, сокращений, частотные, терминологические."],[356,"Учебные (learner's) — для изучающих язык: Oxford Advanced Learner's Dictionary (A. S. Hornby), Longman Dictionary of Contemporary English."],[357,"Особый тип — идеографический словарь (тезаурус): слова сгруппированы не по алфавиту, а по смыслу (Roget's Thesaurus)."],[358,"История британской лексикографии:"],[359,"первые глоссарии (VII в.) — латинские слова с английскими пояснениями;"],[360,"1604 г. — Роберт Кодри, A Table Alphabeticall — первый толковый словарь английского (объяснял «трудные» слова);"],[361,"1755 г. — Сэмюэл Джонсон, A Dictionary of the English Language — первый большой нормативный словарь с цитатами из литературы;"],[362,"Оксфордский словарь (OED) — начат в 1857 г., издан в 1884–1928 гг. под ред. Джеймса Мюррея; построен на историческом принципе: для каждого значения указано, когда оно появилось, и даны цитаты."],[363,"Американская лексикография:"],[364,"1828 г. — Ноа Уэбстер, An American Dictionary of the English Language: закрепил американское написание (color, center) и американскую лексику;"],[365,"1961 г. — Webster's Third New International Dictionary — описывает язык таким, какой он есть, а не предписывает «как правильно»."],[366,"Главные проблемы современной лексикографии:"],[367,"отбор слов — какие слова включать (сленг? термины? неологизмы?);"],[368,"порядок статей — по алфавиту или по смыслу, гнездом;"],[369,"отбор и порядок значений — по истории (OED) или по частоте (современные словари);"],[370,"определения значений — как объяснить просто и точно;"],[371,"примеры (иллюстрации) употребления;"],[372,"разграничение полисемии и омонимии — одна статья или две;"],[373,"норма или описание — указывать «как правильно» или показывать реальное употребление;"],[374,"сегодня словари строят на корпусах — огромных компьютерных базах текстов (Collins COBUILD, British National Corpus)."]],"blocks":[{"id":"p376","en":"Lexicography is a branch of lexicology which deals with the theory and practice of compiling dictionaries."},{"id":"p377","en":"There are many types of dictionaries. Encyclopaedic dictionaries describe things and facts of the world, while linguistic dictionaries describe words. Linguistic dictionaries can be monolingual, or explanatory, like the Oxford English Dictionary, and bilingual, or translation dictionaries, like English-Russian dictionaries. They can also be general or special. Special dictionaries include dictionaries of synonyms, phraseological, etymological and pronouncing dictionaries, dictionaries of slang, neologisms and abbreviations. There are also learner's dictionaries, such as the Oxford Advanced Learner's Dictionary, and ideographic dictionaries, or thesauruses, where words are grouped by meaning."},{"id":"p378","en":"The history of British lexicography began with glossaries. The first English explanatory dictionary was Robert Cawdrey's A Table Alphabeticall in 1604. In 1755 Samuel Johnson published A Dictionary of the English Language, the first great normative dictionary with literary quotations. The most important British dictionary is the Oxford English Dictionary, edited by James Murray and published from 1884 to 1928. It is based on the historical principle."},{"id":"p379","en":"American lexicography is connected with Noah Webster. His American Dictionary of the English Language (1828) fixed American spelling and American vocabulary. Webster's Third New International Dictionary (1961) describes the language as it is really used."},{"id":"p380","en":"The main problems of modern lexicography are the selection of words, the arrangement of entries, the selection and order of meanings, the definition of meanings, the choice of illustrative examples, the distinction between polysemy and homonymy, and the choice between a normative and a descriptive approach. Today dictionaries are compiled with the help of computer corpora of texts."}],"heading":"Вопрос 15. Lexicography. Types of dictionaries. British and American lexicography. Main problems of modern lexicography","theme":"Тема 10. Лексикография","labels":["Ответ на экзамене (English)","По-русски, чтобы понять"]}],"terms":[{"num":1,"title":"Lexicology","ru":"Лексикология — раздел языкознания, который изучает слова и словарный состав языка.","en":"Lexicology is a branch of linguistics that studies words and the vocabulary of a language: their origin, structure, meaning and use.","id":"d1"},{"num":2,"title":"general lexicology","ru":"Общая лексикология — изучает общие свойства слов, характерные для любого языка.","en":"General lexicology studies the general properties of words common to all languages. It is part of general linguistics.","id":"d2"},{"num":3,"title":"special lexicology","ru":"Частная лексикология — изучает лексику одного конкретного языка, например английского.","en":"Special lexicology studies the vocabulary of one particular language, for example English lexicology.","id":"d3"},{"num":4,"title":"etymology","ru":"Этимология — изучает происхождение и историю слов: исконное слово или заимствованное, откуда пришло.","en":"Etymology studies the origin and history of words, for example whether a word is native or borrowed and where it came from.","id":"d4"},{"num":5,"title":"descriptive lexicology","ru":"Описательная лексикология — описывает словарь на определённом этапе, обычно современном, без истории (синхронный подход).","en":"Descriptive lexicology describes the vocabulary of a language at a given stage of its development, usually the present one. It is a synchronic approach.","id":"d5"},{"num":6,"title":"word","ru":"Слово — основная единица языка: имеет звучание, значение и грамматические формы, употребляется самостоятельно.","en":"The word is the basic unit of language. It has a sound form, a meaning and grammatical forms, and it can be used independently in speech.","id":"d6"},{"num":7,"title":"vocabulary","ru":"Словарный состав — все слова языка, которые образуют систему, связаны между собой.","en":"The vocabulary is the total of all words of a language. It is a system of interconnected words.","id":"d7"},{"num":8,"title":"syntagmatic relations","ru":"Синтагматические отношения — связи слов в речи, в линейном ряду: как слова сочетаются (make a decision).","en":"Syntagmatic relations are relations between words in speech, in a linear sequence, for example to make a decision.","id":"d8"},{"num":9,"title":"paradigmatic relations","ru":"Парадигматические отношения — связи слов в системе языка, вне текста: синонимы, антонимы, гипонимы.","en":"Paradigmatic relations are relations between words in the vocabulary system, outside the context. They are based on similarity or opposition: synonyms, antonyms, hyponyms.","id":"d9"},{"num":10,"title":"basic word stock","ru":"Основной словарный фонд — ядро словаря: самые частые, устойчивые, нужные слова, в основном исконные (house, water, go).","en":"The basic word stock is the central part of the vocabulary: the most frequent, stable and necessary words, mostly native, such as house, water, go.","id":"d10"},{"num":11,"title":"native words","ru":"Исконные слова — слова исходного английского (англосаксонского) фонда: индоевропейские, общегерманские, собственно английские.","en":"Native words belong to the original English word stock. They are Indo-European, Common Germanic or English proper words, for example mother, hand, bird.","id":"d11"},{"num":12,"title":"borrowings (loan words)","ru":"Заимствования — слова, взятые из других языков (street — из латыни, sky — из скандинавского).","en":"Borrowings, or loan words, are words taken from other languages, for example street from Latin and sky from Scandinavian.","id":"d12"},{"num":13,"title":"source of borrowing","ru":"Источник заимствования — язык, из которого слово непосредственно пришло (table — из французского).","en":"The source of borrowing is the language from which the word was directly borrowed. For table the source is French.","id":"d13"},{"num":14,"title":"origin of borrowing","ru":"Происхождение заимствования — язык, где слово возникло изначально (table — латынь).","en":"The origin of borrowing is the language to which the word originally belongs. For table the origin is Latin.","id":"d14"},{"num":15,"title":"assimilation","ru":"Ассимиляция — приспособление заимствованного слова к произношению, грамматике и значениям английского. Бывает полной, частичной или отсутствует.","en":"Assimilation is the adaptation of a borrowed word to the phonetic, grammatical and semantic system of English. It can be complete, partial or absent.","id":"d15"},{"num":16,"title":"barbarisms","ru":"Варваризмы — неассимилированные заимствования, которые воспринимаются как иностранные (vice versa, déjà vu).","en":"Barbarisms are borrowed words which are not assimilated and are felt as foreign, for example ad hoc, vice versa, déjà vu.","id":"d16"},{"num":17,"title":"morpheme","ru":"Морфема — самая маленькая значимая часть слова (un-friend-ly).","en":"The morpheme is the smallest meaningful unit of language. It cannot be divided into smaller meaningful parts: un-friend-ly.","id":"d17"},{"num":18,"title":"affix","ru":"Аффикс — морфема, которая присоединяется к корню: префикс (перед корнем) или суффикс (после).","en":"An affix is a morpheme added to the root to form a new word or a word-form. Prefixes stand before the root, suffixes stand after it.","id":"d18"},{"num":19,"title":"combining forms","ru":"Связанные корни греческого или латинского происхождения, из которых строят слова, чаще научные: tele-, bio-, micro-, -logy, -graph.","en":"Combining forms are bound forms of Greek or Latin origin used to build words, mainly scientific ones: tele-, bio-, -logy, -graph in telephone, biology.","id":"d19"},{"num":20,"title":"word-building","ru":"Словообразование — создание новых слов из материала, который уже есть в языке.","en":"Word-building is the process of creating new words from the material available in the language according to certain patterns.","id":"d20"},{"num":21,"title":"affixation","ru":"Аффиксация — образование слов с помощью префиксов и суффиксов (unhappy, teacher).","en":"Affixation is the formation of new words by adding prefixes or suffixes to stems: unhappy, teacher.","id":"d21"},{"num":22,"title":"conversion","ru":"Конверсия — переход слова в другую часть речи без аффикса (water → to water).","en":"Conversion is the formation of a new word by changing its paradigm and part of speech without adding any affix: water — to water.","id":"d22"},{"num":23,"title":"composition","ru":"Словосложение — соединение двух и более основ в одно слово (blackboard).","en":"Composition is the formation of new words by joining two or more stems: blackboard, sunflower, forget-me-not.","id":"d23"},{"num":24,"title":"shortening","ru":"Сокращение — отсечение части слова или словосочетания: усечение (lab) и аббревиатуры (BBC).","en":"Shortening is the formation of a new word by cutting off part of a word or a phrase. It includes clipping (lab, phone) and abbreviation (BBC).","id":"d24"},{"num":25,"title":"abbreviation","ru":"Аббревиатура — слово из начальных букв: читается по буквам (BBC) или как слово, акроним (NATO); графические — только на письме (Mr, e.g.).","en":"An abbreviation is a word made from the initial letters of a phrase. It can be read letter by letter (BBC) or as a word, an acronym (NATO). Graphical abbreviations (Mr, e.g.) exist only in writing.","id":"d25"},{"num":26,"title":"blending / telescoping","ru":"Словослияние — новое слово из частей двух слов (smog = smoke + fog).","en":"Blending, or telescoping, is the formation of a new word by combining parts of two words: smog from smoke and fog, brunch from breakfast and lunch.","id":"d26"},{"num":27,"title":"semasiology","ru":"Семасиология — раздел лексикологии, который изучает значение слов и его изменения.","en":"Semasiology is the branch of lexicology which studies the meaning of words and changes of meaning.","id":"d27"},{"num":28,"title":"semantic structure of the word","ru":"Семантическая структура слова — система всех значений многозначного слова и связей между ними.","en":"The semantic structure of a word is the system of all its meanings, or lexico-semantic variants, and the relations between them.","id":"d28"},{"num":29,"title":"lexical meaning","ru":"Лексическое значение — индивидуальное значение слова, одинаковое во всех его формах (go, went — «идти»).","en":"Lexical meaning is the individual meaning of a word which is the same in all its grammatical forms: go, goes, went.","id":"d29"},{"num":30,"title":"grammatical meaning","ru":"Грамматическое значение — общее значение форм разных слов (множественное число в boys, tables).","en":"Grammatical meaning is the meaning common to word-forms of different words, for example plurality in boys, tables or past tense in worked, played.","id":"d30"},{"num":31,"title":"lexico-grammatical meaning","ru":"Лексико-грамматическое значение — значение части речи: «предмет» у существительных, «действие» у глаголов.","en":"Lexico-grammatical meaning is the common meaning of a whole class of words, a part of speech: thingness for nouns, action for verbs.","id":"d31"},{"num":32,"title":"concept (notion)","ru":"Понятие — обобщённое представление в нашем сознании о классе предметов или явлений.","en":"A concept, or notion, is a generalized idea of a class of objects or phenomena in our mind. It is a category of thought, not of language.","id":"d32"},{"num":33,"title":"referent","ru":"Референт — реальный предмет или явление, на который указывает слово (конкретный стол).","en":"A referent is the real object or phenomenon in the world to which a word refers, for example a particular table.","id":"d33"},{"num":34,"title":"significative meaning","ru":"Сигнификативное значение — часть значения, связанная с понятием: что слово значит вообще, для всего класса предметов.","en":"Significative meaning is the part of lexical meaning connected with the concept: what the word means in general, as a sign of a whole class of objects.","id":"d34"},{"num":35,"title":"denotational meaning","ru":"Денотативное значение — основное, предметно-логическое содержание: что называет слово.","en":"Denotational meaning is the main conceptual component of lexical meaning. It shows what the word names and makes communication possible.","id":"d35"},{"num":36,"title":"connotational meaning","ru":"Коннотативное значение — дополнительные оттенки: эмоция, оценка, интенсивность, стиль (steed — поэтич. «конь»).","en":"Connotational meaning includes additional shades of meaning: emotive charge, evaluation, intensity and stylistic reference, for example steed compared with horse.","id":"d36"},{"num":37,"title":"polysemy","ru":"Полисемия — многозначность: у слова несколько связанных значений (table: стол, еда, люди за столом, таблица).","en":"Polysemy is the ability of a word to have several related meanings: table means a piece of furniture, food, the people at the table and a list of figures.","id":"d37"},{"num":38,"title":"lexico-semantic variant","ru":"Лексико-семантический вариант (ЛСВ) — одно отдельное значение многозначного слова.","en":"A lexico-semantic variant is one of the meanings of a polysemantic word together with the form in which it is used.","id":"d38"},{"num":39,"title":"homonyms","ru":"Омонимы — слова, одинаковые по звучанию и/или написанию, но с разными, несвязанными значениями.","en":"Homonyms are words identical in sound or spelling, or both, but different in meaning, and their meanings are not connected: bank — bank, night — knight.","id":"d39"},{"num":40,"title":"synonyms","ru":"Синонимы — слова одной части речи с близким значением, которые различаются оттенками или стилем (look, glance, stare).","en":"Synonyms are words of the same part of speech with similar meanings which differ in shades of meaning, connotation or style: look, glance, stare.","id":"d40"},{"num":41,"title":"antonyms","ru":"Антонимы — слова одной части речи с противоположным значением (hot — cold, happy — unhappy).","en":"Antonyms are words of the same part of speech with opposite meanings: hot — cold, happy — unhappy.","id":"d41"},{"num":42,"title":"hyponyms","ru":"Гипонимы — слова с более узким значением, которые входят в значение общего слова — гиперонима (rose, tulip → flower).","en":"Hyponyms are words with more specific meanings which are included in the meaning of a more general word, the hyperonym: rose and tulip are hyponyms of flower.","id":"d42"},{"num":43,"title":"homonyms","ru":"В списке этот термин повторяется (см. № 39). Если спросят снова — назови типы: полные омонимы, омофоны, омографы.","en":"Homonyms are classified into perfect homonyms, identical in sound and spelling (bank — bank), homophones, identical in sound (night — knight), and homographs, identical in spelling (lead [li:d] — lead [led]).","id":"d43"},{"num":44,"title":"paronyms","ru":"Паронимы — слова, похожие по звучанию и написанию, но разные по значению; их часто путают (affect — effect).","en":"Paronyms are words similar in sound and spelling but different in meaning, which are often confused: affect — effect, economic — economical.","id":"d44"},{"num":45,"title":"euphemisms","ru":"Эвфемизмы — мягкие, вежливые слова вместо грубых или неприятных (to pass away вместо to die).","en":"Euphemisms are mild or polite words used instead of rude, unpleasant or taboo words: to pass away instead of to die.","id":"d45"},{"num":46,"title":"phraseological units","ru":"Фразеологизмы — устойчивые сочетания, которые берутся готовыми; значение часто не равно сумме слов (to kick the bucket).","en":"Phraseological units are stable word-groups reproduced in speech ready-made. Their meaning is often idiomatic: to kick the bucket means to die.","id":"d46"},{"num":47,"title":"Standard English Vocabulary","ru":"Стандартная лексика — слова, которыми пользуются все образованные люди: нейтральные, общелитературные и общеразговорные.","en":"Standard English vocabulary is the vocabulary used by all educated speakers. It includes neutral words, common literary words and common colloquial words.","id":"d47"},{"num":48,"title":"dialect","ru":"Диалект — разновидность языка в определённой местности, в основном устная, без литературной нормы (кокни, шотландские диалекты).","en":"A dialect is a variety of language used in a certain area of a country. It is mostly oral and has no literary norm, for example Cockney.","id":"d48"},{"num":49,"title":"variant of English","ru":"Вариант английского — региональная разновидность литературного языка в целой стране, со своей нормой (британский, американский, австралийский).","en":"A variant of English is a regional variety of standard English used in a whole country, with its own literary norm: British, American or Australian English.","id":"d49"},{"num":50,"title":"Lexicography","ru":"Лексикография — раздел лексикологии о теории и практике составления словарей.","en":"Lexicography is the branch of lexicology which deals with the theory and practice of compiling dictionaries.","id":"d50"}],"termsTitle":"Термины","termsIntro":"Все 50 терминов из списка: объяснение по-русски и определение по-английски, которое можно сказать на экзамене. Для повторения закрывай правую колонку и вспоминай английское определение по русскому.","headers":[["№","Термин","По-русски","In English (для экзамена)"],["№","Термин","По-русски","In English (для экзамена)"]]};
+'use strict'
+const Q=course.questions,D=course.terms,dev=window.LexiDevice
+const $=s=>document.querySelector(s), root=$('#root'),tabs=$('#tabs')
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const num=n=>String(n).padStart(2,'0')
+const icons={
+ book:'M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21',
+ stack:'M5 10H19Q21 10 21 12V19Q21 21 19 21H5Q3 21 3 19V12Q3 10 5 10ZM5 6H19M8 3H16',
+ review:'M3 11A9 9 0 1 1 5 18M3 5V11H9M12 7V12L16 14',
+ prefs:'M3 7H8M12 7H21M3 17H12M16 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M16 17A2 2 0 1 1 12 17A2 2 0 1 1 16 17',
+ next:'M5 12H19M13 6L19 12L13 18',right:'M9 5L16 12L9 19',back:'M19 12H5M11 6L5 12L11 18',down:'M6 9L12 15L18 9',
+ tick:'M4 13L9 18L20 6',search:'M18 10A7.5 7.5 0 1 1 3 10A7.5 7.5 0 1 1 18 10M16 16L22 22',
+ play:'M7 4L20 12L7 20Z',pause:'M8 5V19M16 5V19',pin:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 16L6 21Z',
+ write:'M5 15L17 3L21 7L9 19L3 21Z M14 6L18 10',repeat:'M20 5V11H14M20 11A8 8 0 1 0 19 16',
+ list:'M4 6H5M9 6H21M4 12H5M9 12H21M4 18H5M9 18H21',
+ shuffle:'M3 6H6C10 6 14 18 18 18H21L18 15M21 18L18 21M3 18H6Q8 18 10 15M14 9Q16 6 18 6H21L18 3M21 6L18 9',
+ close:'M6 6L18 18M18 6L6 18',eye:'M2 12Q12 -2 22 12Q12 26 2 12M15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12'
+}
+const icon=(key,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>`
+const button=(caption,fn,cls='',attrs='')=>`<button class="${cls}" onclick="${esc(fn)}" ${attrs}>${caption}</button>`
+const arrow=icon('next',19),check=icon('tick',18)
+const details=(label,text,attrs='')=>`<details ${attrs}><summary>${label}${icon('down',17)}</summary><div>${text}</div></details>`
+const ru=(text,attrs='')=>details('<span lang="ru">По-русски</span>','<div lang="ru" class="prose">'+esc(text)+'</div>',attrs)
+const originalTable=rows=>`<div class="scrollTable" tabindex="0"><table>${rows.map((r,j)=>'<tr>'+r.map(s=>j===0?'<th>'+esc(s)+'</th>':'<td>'+esc(s)+'</td>').join('')+'</tr>').join('')}</table></div>`
+const display=t=>Array.isArray(t)?originalTable(t):'<p class="prose">'+esc(t)+'</p>'
+let db={last:1,index:{},pins:{},marks:{},draft:{},font:18,rate:1,deck:null,strict:false,recent:null},timer,saveError=false
+try{Object.assign(db,JSON.parse((dev&&dev.loadStudy?dev.loadStudy():localStorage.lexiExam4)||'{}'))}catch{}
+function notice(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2750)}
+function save(){
+ try{
+  let data=JSON.stringify(db)
+  if(dev&&dev.storeStudy)dev.storeStudy(data)
+  else localStorage.lexiExam4=data
+ }catch{if(!saveError)notice('Storage unavailable. Keep this page open.');saveError=true}
+}
+let page='home',lessonIndex=0,mode='Read',pane='home',audio=null,playing=null,queue=[],cardSide=false,testing=null,lit=0,shown=new Set(),focusSet='all',timerSave
+const q=()=>Q[lessonIndex]
+const key=()=> 'q'+(lessonIndex+1)
+const mark=k=>db.marks[k]||{}
+const passed=k=>['exact','oral'].includes(mark(k).status)
+const status=k=>({exact:'Exact',oral:'Recalled',again:'Review',assisted:'With hints',started:'Started'}[mark(k).status]||'')
+const label=k=>status(k)?'<span class="pill '+mark(k).status+'">'+status(k)+'</span>':''
+const totalGood=arr=>arr.filter(passed).length
+const qkeys=Q.map(x=>'q'+x.num),dkeys=D.map(x=>x.id)
+function grade(k,status,score){
+ let credit=addCredit(k,status)
+ showCredit41(credit)
+ if(status==='again')sound41('missed',.42)
+ if(credit&&page!=='write')sound41(itemKey(db.lexi.wear,9)||'correct',.56)
+ if(credit&&page==='write')sound41(itemKey(db.lexi.wear,9)||'correct',.65)
+
+ let last=mark(k),ok=['exact','oral'].includes(status),step=ok?Math.min((last.step||0)+1,5):0
+ db.marks[k]={status,score,step,when:Date.now(),due:Date.now()+[0,1,3,7,14,30][step]*86400000}
+ save()
+}
+function startMark(k){if(!mark(k).status){db.marks[k]={status:'started'};save()}}
+function header(title,fn,extra=''){
+ return '<header>'+button(icon('back',20)+title,fn,'plain back')+extra+'</header>'
+}
+function nav(){
+ tabs.innerHTML=[['home','book','Questions'],['terms','stack','Terms'],...(db.lexi.classic?[]:[['profile','fox','Lexi']]),['review','review','Review'],['settings','prefs','Settings']].map(([key,i,n])=>button((i==='fox'?'<img src="fox.svg" alt="">':icon(i,21))+n,key+'()',pane===key?'current':'')).join('')
+}
+function paint(where,content,tab=pane){
+ stopVoice();page=where;pane=tab;nav();root.dataset.page=page;root.innerHTML=content
+ document.documentElement.style.setProperty('--reading',db.font+'px')
+ window.scrollTo(0,0)
+}
+const meter=(n,d)=>'<div class="line"><i style="width:'+100*n/d+'%"></i></div>'
+function row(i,fn=''){
+ let x=Q[i],k='q'+x.num
+ return `<button class="qrow" onclick="${fn||'openLesson('+i+')'}"><span class="no ${passed(k)?'ok':''}">${passed(k)?check:num(x.num)}</span><span class="title">${esc(x.title)}<span class="meta">Question ${x.num}${db.pins[k]?'　·　Saved':''}${status(k)?'　·　'+status(k):''}</span></span>${icon('right',17)}</button>`
+}
+function home(){
+ let n=totalGood(qkeys),v=Q[db.last-1]||Q[0]
+ let active=!!db.recent
+ paint('home',(db.lexi.classic?`<div class="mast"><span class="logo">${icon('book',22)}</span> Lexi <i></i><small>EXAM PREP</small>${button(icon('search',21),'searchPage()','plain searchIcon','aria-label="Search the notes"')}</div>
+ `:lexMast())+`<h1 class="mainTitle">Lexicology</h1>
+ <div class="hero">${db.lexi.classic?'<img src="book.svg" alt="">':''}<div><small>${active?'CONTINUE':'FIRST QUESTION'}　/　${num(v.num)}</small><h2>${esc(v.title)}</h2>
+ ${button((active?'Continue':'Open lesson')+arrow,'resumeLast()','ivory')}</div>${db.lexi.classic?'':readingFox()}</div>
+ <div class="head"><h2>Exam questions</h2><strong>${n} / 15</strong></div>${meter(n,15)}
+ <div class="list">${Q.map((x,i)=>row(i)).join('')}</div>
+ ${button('Original notes '+arrow,'original()','outline full')}`,'home')
+}
+function resumeLast(){
+ let i=db.last-1
+ if(db.recent==='write')return writeScreen('q'+(i+1),i)
+ if(db.recent==='notes')return practiceNotes(i,db.index['notes'+i]||0)
+ openLesson(i,db.recent==='recall'?'Recall':'Read')
+}
+function searchPage(){
+ paint('search',header('Questions','home()')+'<h1>Search</h1><input type="search" placeholder="Search in English or Russian" aria-label="Search" id="query" oninput="searchResults(this.value)"><div id="results"></div>','home')
+ $('#query').focus();searchResults('')
+}
+function searchResults(text){
+ let v=text.trim().toLowerCase(),has=t=>t.toLowerCase().includes(v)
+ let qs=Q.map((x,i)=>has([x.title,...x.blocks.map(b=>b.en),...x.notes.flat(4)].join(' '))?row(i):'').join('')
+ let ds=D.filter(d=>has([d.title,d.en,d.ru].join(' '))).map(d=>termRow(d)).join('')
+ $('#results').innerHTML=(qs?'<h2>Questions</h2><div class="list">'+qs+'</div>':'')+(ds?'<h2>Terms</h2>'+ds:'')||'<p>No results</p>'
+}
+function pinButton(k){
+ return button(icon('pin'),"togglePin('"+k+"',this)",'plain pin','aria-pressed="'+!!db.pins[k]+'" aria-label="Save for review"')
+}
+function togglePin(k,el){db.pins[k]=!db.pins[k];save();el.setAttribute('aria-pressed',!!db.pins[k]);notice(db.pins[k]?'Saved to Review':'Removed from saved items')}
+function control(text,fn,current){return button(text,fn,current?'active':'','aria-pressed="'+!!current+'"')}
+function voice(keys,text='Listen'){
+ return button(icon('play',17)+'<span>'+text+'</span>',"listen(this,'"+keys.join(',')+"')",'voice','data-caption="'+text+'"')
+}
+function stopVoice(){
+ if(audio){audio.onended=null;audio.onerror=null;audio.pause();audio=null}
+ if(playing){playing.innerHTML=icon('play',17)+'<span>'+playing.dataset.caption+'</span>';playing=null}
+ queue=[]
+}
+function listen(el,keys){
+ if(playing===el&&audio){
+  if(audio.paused){audio.play().catch(voiceError);playing.innerHTML=icon('pause',17)+'Pause'}
+  else{audio.pause();playing.innerHTML=icon('play',17)+'Resume'}
+  return
+ }
+ stopVoice();queue=keys.split(',');playing=el;playNext()
+}
+function voiceError(){stopVoice();notice('Audio unavailable on this device.')}
+function playNext(){
+ if(!queue.length)return stopVoice()
+ const key=queue.shift(),clip=audio=new Audio('speech/'+key+'.mp3')
+ playing.innerHTML=icon('pause',17)+'Pause'
+ clip.playbackRate=db.rate
+ clip.onended=()=>{if(audio===clip)playNext()}
+ clip.onerror=()=>{if(audio===clip)voiceError()}
+ clip.play().catch(()=>{if(audio===clip)voiceError()})
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopVoice();save()}})
+const termNumbers=[[1,2,3,4,5,6],[7,8,9,10],[4,11],[12,13,14,15,16],[17,18,19],[20,21,22,23,24,25,26],[27,28,29,30,31,32,33,34,35,36],[37,38],[9,39,40,41,42,43,44,45],[46],[47],[47,48],[48,49],[49],[50]]
+function headLesson(i){
+ return header('Questions','home()',pinButton('q'+(i+1)))+`<div class="eyebrow">QUESTION ${num(i+1)} OF 15 ${label('q'+(i+1))}</div><h1>${esc(Q[i].title)}</h1>`
+}
+function segment(){
+ return '<div class="seg">'+control('Read',"openLesson(lessonIndex,'Read')",mode==='Read')+control('Recall',"openLesson(lessonIndex,'Recall')",mode==='Recall')+control('Write',"writeScreen(key(),lessonIndex)",mode==='Write')+'</div>'
+}
+function notes(x,withPractice=true){
+ return details('<span lang="ru">'+esc(x.labels[1])+'</span>',
+ '<div lang="ru"><b>'+esc(x.theme)+'</b>'+x.notes.map(([i,t])=>display(t)).join('')+'</div>'+(withPractice?button('Practice these notes '+arrow,'practiceNotes('+ (x.num-1)+',0)','outline full'):''),'class="ruNotes"')
+}
+function openLesson(i,view='Read'){
+ lessonIndex=i;mode=view;db.last=i+1;db.recent=view.toLowerCase();startMark(key());save()
+ const x=q()
+ lit=0;shown.clear()
+ paint('lesson',headLesson(i)+segment()+(view==='Read'?
+ `<div class="head compact"><strong class="lessonMarker">${littleLex('','subtleFox')}Full answer</strong>${voice(x.blocks.map(b=>b.id),'Listen to all')}</div>
+ ${notes(x)}
+ <article class="paper">${x.blocks.map((b,j)=>`<section class="paragraph"><div class="paraBar"><small>${num(j+1)} / ${num(x.blocks.length)}</small>${voice([b.id])}</div><p class="prose">${esc(b.en)}</p></section>`).join('')}</article>
+ ${button('Recall the full answer '+arrow,"openLesson(lessonIndex,'Recall')",'primary full')}
+ <div class="head"><h2>Related terms</h2><strong>${termNumbers[i].length}</strong></div>
+ <div class="list">${termNumbers[i].map(n=>termRow(D[n-1])).join('')}</div>
+ ${button('Review these cards '+arrow,'makeDeck(3,lessonIndex)','outline full')}
+ ${nextLesson(i)}`:'<div id="recall"></div>'),'home')
+ if(mode==='Recall')recallPaint()
+}
+function nextLesson(i){
+ return i<14?button('Question '+num(i+2)+' '+arrow,'openLesson('+(i+1)+')','plain endLink'):button('All questions '+arrow,'home()','plain endLink')
+}
+function guidedRecall(){
+ let x=q()
+ paint('guided',header('Full answer','openLesson(lessonIndex)')+
+ '<div class="eyebrow">GUIDED RECALL　/　'+num(x.num)+'</div><h1>'+esc(x.title)+'</h1>'+
+ '<p class="instruction">Say the hidden phrases, then tap each gap to compare. The wording and order follow the original answer.</p>'+
+ '<div class="seg">'+[1,2,3].map((n,j)=>control(['Light','Half','Full'][j],'practiceGaps('+n+')',n===1)).join('')+'</div><div id="gaps"></div>'+notes(x,false)+button('Recall without cues '+arrow,"openLesson(lessonIndex,'Recall')",'primary full'),'home')
+ practiceGaps(1)
+}
+function practiceGaps(level){
+ document.querySelectorAll('.seg button').forEach((el,j)=>{el.classList.toggle('active',j===level-1);el.setAttribute('aria-pressed',j===level-1)})
+ $('#gaps').innerHTML='<article class="paper">'+q().blocks.map((b,i)=>{
+  let w=b.en.match(/\S+\s*/gu),str='',len=level===1?2:level===2?4:6
+  for(let j=0;j<w.length;){
+   let count=level===3?0:level===2?4:6
+   str+=esc(w.slice(j,j+count).join(''));j+=count
+   if(j<w.length){
+    let seg=w.slice(j,j+len).join('')
+    str+='<button class="gap" aria-label="Reveal phrase" data-j="'+i+'" data-from="'+j+'" data-n="'+len+'" onclick="uncover(this)">•••</button>'+(seg.endsWith(' ')?' ':'')
+    j+=len
+   }
+  }
+  return '<section class="paragraph"><div class="paraBar"><small>'+num(i+1)+' / '+num(q().blocks.length)+'</small>'+voice([b.id])+'</div><div class="prose">'+str+'</div></section>'
+ }).join('')+'</article>'
+}
+function uncover(el){
+ let {j,from,n}=el.dataset
+ let words=q().blocks[+j].en.match(/\S+\s*/gu)
+ let segment=document.createElement('span')
+ segment.className='revealed';segment.textContent=words.slice(+from,+from+ +n).join('').trimEnd()
+ el.replaceWith(segment)
+}
+function recallPaint(){
+ let x=q(),blocks=x.blocks,all=shown.size===blocks.length
+ $('#recall').innerHTML=`<p class="instruction">Give the entire answer aloud, including examples. Reveal the text to check your wording.</p>
+ ${button('Practise with hidden phrases '+arrow,'guidedRecall()','outline full guidedLink')}
+ <div class="tools">${button(lit===1?'Hide cues':'First words','lit=lit?0:1;recallPaint()','outline')}${button(all?'Hide all':'Reveal all','revealAll()','outline')}</div>
+ <article class="paper">${blocks.map((b,j)=>`<section class="paragraph"><div class="paraBar"><small>PARAGRAPH ${num(j+1)}</small>${button(shown.has(j)?'Hide':'Reveal','revealPart('+j+')','plain')}</div>${shown.has(j)?'<p class="prose">'+esc(b.en)+'</p>'+voice([b.id]):lit?'<p class="prose">'+esc(b.en.split(/\s+/).slice(0,5).join(' '))+' …</p>':'<div class="masked" aria-label="Hidden"></div>'}</section>`).join('')}</article>
+ ${notes(x,false)}
+ ${all?'<p class="instruction">Self-assessment · Did you reproduce the full answer?</p><div class="tools">'+button('Review again',"assess(false)",'outline')+button('I recalled it',"assess(true)",'primary')+'</div>':button('Check against the original','revealAll()','primary full')}`
+}
+function revealPart(j){shown.has(j)?shown.delete(j):shown.add(j);recallPaint()}
+function revealAll(){
+ if(shown.size===q().blocks.length)shown.clear()
+ else q().blocks.forEach((b,j)=>shown.add(j))
+ recallPaint();window.scrollTo(0,0)
+}
+function assess(ok){grade(key(),ok?'oral':'again');openLesson(lessonIndex);notice(ok?'Marked as recalled · self-assessment':'Added to Review')}
+function termRow(d){
+ return `<button class="qrow termRow" onclick="termPage(${d.num-1})"><span class="no ${passed(d.id)?'ok':''}">${num(d.num)}</span><span class="title">${esc(d.title)}${status(d.id)?'<span class="meta">'+status(d.id)+'</span>':''}</span>${icon('right',17)}</button>`
+}
+function original(){
+ let html=course.intro.map((v,j)=>j<2?'<h2>'+esc(v)+'</h2>':display(v)).join(''),prev=0
+ Q.forEach(x=>{
+  if(x.topic!==prev)html+='<h2>'+esc(x.theme)+'</h2>'
+  prev=x.topic
+  html+='<h3>'+esc(x.heading)+'</h3><b>'+esc(x.labels[1])+'</b>'+x.notes.map(u=>display(u[1])).join('')+'<b>'+esc(x.labels[0])+'</b>'+x.blocks.map(b=>display(b.en)).join('')
+ })
+ html+='<h2>'+course.termsTitle+'</h2>'+display(course.termsIntro)+course.headers.map((heads,i)=>originalTable([heads,...D.slice(i*25,i*25+25).map(d=>[d.num,d.title,d.ru,d.en])])).join('')
+ paint('original',header('Questions','home()')+'<article id="source" lang="ru">'+html+'</article>','home')
+}
+const tokens=(s,strict)=>{
+ const regex=strict?/\S+/gu:/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu
+ return Array.from(s.matchAll(regex),m=>({i:m.index,s:m[0],v:strict?m[0]:m[0].toLowerCase().replace(/’/g,"'")}))
+}
+function compare(ref,value,strict){
+ let a=tokens(ref,strict),b=tokens(value,strict),n=a.length,m=b.length
+ if(!n||m>3000)return null
+ let dp=Array.from({length:n+1},()=>new Uint16Array(m+1))
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=a[i-1].v===b[j-1].v?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1])
+ let i=n,j=m
+ while(i&&j){
+  if(a[i-1].v===b[j-1].v){a[--i].ok=true;b[--j].ok=true}
+  else if(dp[i-1][j]>=dp[i][j-1])i--
+  else j--
+ }
+ function highlight(text,list){
+  let start=0,s=''
+  for(let t of list){
+   s+=esc(text.slice(start,t.i))+(t.ok?esc(t.s):'<mark>'+esc(t.s)+'</mark>')
+   start=t.i+t.s.length
+  }
+  return s+esc(text.slice(start))
+ }
+ let count=dp[n][m]
+ return {n,m,count,correct:count===n&&count===m,source:highlight(ref,a),input:highlight(value,b)}
+}
+function noteRows(i){
+ return Q[i].notes.flatMap(([n,t])=>Array.isArray(t)?t.slice(1).map((cells,j)=>({k:'r'+n+'_'+j,table:[t[0],cells],text:cells.join('　'),number:j+1})):
+ [{k:'r'+n,text:t}])
+}
+function refFor(k){
+ if(k.startsWith('q'))return Q[+k.slice(1)-1].blocks.map(b=>b.en).join('\n\n')
+ if(k.startsWith('d'))return D[+k.slice(1)-1].en
+ return noteRows(lessonIndex).find(n=>n.k===k).text
+}
+function writeScreen(k,i){
+ let isQ=k[0]==='q',isD=k[0]==='d',d=isD?D[+k.slice(1)-1]:null
+ if(!isD)lessonIndex=i
+ if(isQ){db.last=i+1;db.recent='write';mode='Write'}
+ startMark(k);save()
+ testing={k,ref:refFor(k),assisted:!!db.draft[k]?.help}
+ let bar=isQ?headLesson(i)+segment():isD?header('Terms','termPage('+(d.num-1)+')')+'<small>DEFINITION '+num(d.num)+'</small><h1>'+esc(d.title)+'</h1>':header('Notes','practiceNotes(lessonIndex,db.index["notes"+lessonIndex])')+'<h2>'+esc(q().title)+'</h2><p>Reproduce the original passage in Russian. For a table row, write all cells in order.</p>'
+ let guide=isD?ru(d.ru):isQ?notes(q(),false):''
+ paint('write',bar+`<div class="head compact"><strong>${isQ?'Full answer':isD?'Full definition':'Original passage'}</strong><span id="count"></span></div>
+ <textarea dir="auto" lang="${isD||isQ?'en':'ru'}" id="answer" autocapitalize="off" autocomplete="off" spellcheck="false" autocorrect="off" rows="${isQ?10:6}" aria-label="Your answer" placeholder="Write from memory…" oninput="keepDraft()"></textarea>
+ <div class="draftLine"><span id="savedText">Saved on this device</span>${button('Clear','clearDraft()','plain')}</div>
+ <div class="tools">${button('Next words','cue()','outline')}${button('Check answer','checkWriting()','primary')}</div>
+ <div id="cue"></div><div id="writingResult" role="status"></div>
+ <p class="fine">${db.strict?'Exact spelling, capitalisation and punctuation. Whitespace is ignored.':'All words must match in order. Case and punctuation are ignored. Change this in Settings.'}</p>
+ <div id="helpWrap">${guide}</div>`,isD?'terms':'home')
+ $('#answer').value=db.draft[k]?.value||'';countDraft()
+ $('#helpWrap details')?.addEventListener('toggle',e=>{if(e.target.open){testing.assisted=true;keepDraft()}})
+}
+function countDraft(){
+ let n=tokens($('#answer').value,db.strict).length
+ $('#count').textContent=n+' / '+tokens(testing.ref,db.strict).length+' words'
+}
+function keepDraft(){
+ db.draft[testing.k]={value:$('#answer').value,help:testing.assisted}
+ $('#writingResult').innerHTML='';$('#cue').innerHTML='';countDraft()
+ save()
+}
+function clearDraft(){
+ if($('#answer').value&&!confirm('Clear this draft? Your previous result will stay saved.'))return
+ delete db.draft[testing.k];save();writeScreen(testing.k,lessonIndex)
+}
+function cue(){
+ let a=tokens(testing.ref,db.strict),b=tokens($('#answer').value,db.strict)
+ let i=0;while(i<a.length&&i<b.length&&a[i].v===b[i].v)i++
+ if(i===a.length)return checkWriting()
+ testing.assisted=true;keepDraft();save()
+ $('#cue').innerHTML='<div class="hint">From word '+(i+1)+' · '+esc(testing.ref.slice(a[i].i,a[i+4]?.i||undefined))+'…</div>'
+ $('#cue').scrollIntoView({block:'nearest'})
+}
+function checkWriting(){
+ let value=$('#answer').value
+ if(!value.trim()){notice('Write your answer first.');return}
+ let t=testing,k=t.k,r=compare(t.ref,value,db.strict)
+ if(!r){notice('Check the length of your answer.');return}
+ let score=Math.floor(r.count*100/Math.max(r.n,r.m,1)),status=r.correct?t.assisted?'assisted':'exact':'again'
+ if(!r.correct){t.assisted=true;db.draft[k]={value,help:true}}
+ else delete db.draft[k]
+ grade(k,status,score)
+ let next=k[0]==='q'?nextLesson(lessonIndex):k[0]==='d'?button('Return to terms','terms()','outline full'):button('Next passage','nextNote()','outline full')
+ $('#writingResult').innerHTML=`<article class="result ${r.correct?'success':''}">${littleLex(r.correct?'happy':'oops','resultFox')}<small>${r.correct?t.assisted?'MATCH WITH HELP':'EXACT MATCH':'WORD COMPARISON'}</small><h2>${r.count} / ${r.n} in order</h2>
+ ${r.correct?'<p>'+ (t.assisted?'Repeat without hints to confirm recall.':'Every word matches the source.')+'</p>':
+ '<p>Highlighted in the original · '+(r.n-r.count)+' missing or out of order</p><div class="prose diff">'+r.source+'</div><p>In your answer · '+(r.m-r.count)+' extra or out of order</p><div class="prose diff mine">'+r.input+'</div>'}
+ ${button('Start a fresh attempt','retryWriting()','primary full')}${next}</article>`
+ $('#answer').blur();$('#writingResult').scrollIntoView({block:'start'})
+}
+function retryWriting(){delete db.draft[testing.k];save();writeScreen(testing.k,lessonIndex)}
+function practiceNotes(i,j=0,open=false){
+ let list=noteRows(i);if(j>=list.length)j=0
+ lessonIndex=i;let item=list[j]
+ db.last=i+1;db.recent='notes';db.index['notes'+i]=j;save()
+ let trail=list.slice(Math.max(0,j-1),j).map(t=>t.table?originalTable(t.table):display(t.text)).join('')
+ paint('note',header('Question '+num(i+1),'openLesson(lessonIndex)')+`<div class="eyebrow">RUSSIAN NOTES　/　${j+1} OF ${list.length}</div><h2>${esc(q().title)}</h2>
+ ${meter(j+1,list.length)}
+ ${j?details('Previous passage',trail):''}
+ <article class="paper standalone"><small>${item.table?'TABLE · ROW '+item.number:'PASSAGE '+(j+1)}</small>${label(item.k)}
+ ${open?'<div lang="ru">'+(item.table?originalTable(item.table):display(item.text))+'</div>':'<div class="masked"></div>'}
+ ${button(open?'Hide':'Reveal original','practiceNotes(lessonIndex,'+j+','+!open+')','outline full')}</article>
+ ${open?'<div class="tools">'+button('Review again','gradeNote(false)','outline')+button('I recalled it','gradeNote(true)','primary')+'</div>':''}
+ ${button('Write from memory',"writeScreen('"+item.k+"',lessonIndex)",'outline full')}
+ <div class="head">${button('Previous','practiceNotes(lessonIndex,'+(j-1)+')','plain',!j?'disabled':'')}${button(j+1===list.length?'Back to lesson':'Next '+arrow,'nextNote()','plain')}</div>`,'home')
+}
+function gradeNote(ok){let j=db.index['notes'+lessonIndex];grade(noteRows(lessonIndex)[j].k,ok?'oral':'again');nextNote()}
+function nextNote(){let j=db.index['notes'+lessonIndex]+1;if(j>=noteRows(lessonIndex).length)return openLesson(lessonIndex);practiceNotes(lessonIndex,j)}
+function terms(){
+ let deck=db.deck,has=!!deck?.list.length
+ paint('terms',`<div class="eyebrow">GLOSSARY　/　50 ENTRIES</div><h1>Terms</h1>
+ <div class="studyBox">${littleLex('','topicFox')}<small>FLASHCARDS</small><h2>${has?deck.list.length+' left in this set':'Recall the definitions'}</h2>
+ <p>${totalGood(dkeys)} of 50 recalled</p>
+ ${button((has?'Continue set':'Start flashcards')+arrow,has?'card()':'makeDeck(0)','ivory')}</div>
+ <div class="tools">${button(icon('shuffle',16)+' Shuffle','makeDeck(1)','outline')}${button('Reverse cards','makeDeck(2)','outline')}</div>
+ <div class="head"><h2>All terms</h2>${button('From the start','makeDeck(0)','plain')}</div>
+ <input type="search" placeholder="Find a term" aria-label="Find a term" oninput="filterTerms(this.value)">
+ <div class="list" id="termList"></div>`,'terms')
+ filterTerms('')
+}
+function filterTerms(text){
+ $('#termList').innerHTML=D.filter(x=>(x.title+' '+x.ru+' '+x.en).toLowerCase().includes(text.trim().toLowerCase())).map(x=>termRow(x)).join('')||'<p>No results</p>'
+}
+function termPage(i){
+ let x=D[i],related=Q.map((q,j)=>termNumbers[j].includes(i+1)?row(j):'').join('')
+ paint('term',header('Terms','terms()',pinButton(x.id))+`<div class="eyebrow">TERM ${num(x.num)} OF 50 ${label(x.id)}</div><h1>${esc(x.title)}</h1>
+ <article class="paper standalone"><div class="paraBar"><small>DEFINITION</small>${voice([x.id])}</div>${display(x.en)}${ru(x.ru)}</article>
+ ${button('Write the definition '+arrow,"writeScreen('"+x.id+"',lessonIndex)",'primary full')}
+ <div class="head">${button('Previous','termPage('+(i-1)+')','plain',i===0?'disabled':'')}${button('Next term '+arrow,'termPage('+(i+1)+')','plain',i===49?'disabled':'')}</div>
+ <h2>Related questions</h2><div class="list">${related}</div>`,'terms')
+}
+function makeDeck(type,i){
+ if(db.deck?.list.length&&!confirm('Replace the current card queue? Your progress will stay saved.'))return
+ let list=type===3?[...termNumbers[i]]:type===4?D.filter(d=>due(d.id)).map(x=>x.num):D.map(x=>x.num)
+ if(type===1)for(let k=list.length-1;k>0;k--){let j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
+ db.deck={list,reverse:type===2,all:list.length,from:type===3?i:null};save();card()
+}
+function maskedDefinition(d){
+ let candidates=d.title.split(/ \/ |[()]/).filter(t=>t.trim()).map(t=>t.trim())
+ if(d.num===26)candidates.push('blending','telescoping')
+ if(d.num===12)candidates.push('loan words','borrowings')
+ if(d.num===20)candidates.push('word-building')
+ let expr=new RegExp(candidates.join('|'),'gi')
+ return '<p class="prose">'+esc(d.en).replace(expr,'<span class="blank">•••</span>')+'</p>'
+}
+function card(side=false){
+ let deck=db.deck;cardSide=side
+ if(!deck?.list.length)return terms()
+ let d=D[deck.list[0]-1],rev=deck.reverse
+ paint('card',header('Terms','terms()',pinButton(d.id))+`
+ <div class="head compact"><small>${rev?'RECALL THE TERM':'RECALL THE DEFINITION'}</small><strong>${deck.list.length} left</strong></div>${meter(deck.all-deck.list.length,deck.all)}
+ <article class="flash"><div class="cardID"><small>TERM ${num(d.num)}</small>${littleLex(side?'happy':'','cardFox')}</div>
+ ${rev?(side?display(d.en):maskedDefinition(d)):'<h1>'+esc(d.title)+'</h1>'}
+ ${side?'<hr>'+(rev?'<h2>'+esc(d.title)+'</h2>':display(d.en))+voice([d.id]):'<p class="instruction">Say the '+(rev?'term':'full definition')+' from memory.</p>'}
+ ${ru(d.ru)}</article>
+ ${side?'<div class="tools">'+button(icon('repeat',17)+' Again','judgeCard(false)','outline')+button(check+' I know it','judgeCard(true)','primary')+'</div>':button('Reveal '+(rev?'term':'definition')+arrow,'card(true)','primary full')}
+ ${deck.from!=null?button('Back to question '+num(deck.from+1),'openLesson('+deck.from+')','plain endLink'):''}`,'terms')
+}
+function judgeCard(ok){
+ let d=db.deck;if(page!=='card'||!cardSide)return
+ let n=d.list.shift()
+ if(!ok)d.list.splice(3,0,n)
+ grade('d'+n,ok?'oral':'again')
+ if(d.list.length)return card()
+ paint('finished',header('Terms','terms()')+littleLex('happy','finishFox')+'<h1>Set complete</h1><p>You reviewed '+d.all+' terms.</p>'+button('All terms','terms()','primary full')+(d.from!=null?button('Return to lesson','openLesson('+d.from+')','outline full'):''),'terms')
+}
+const due=k=>mark(k).due!=null&&mark(k).due<=Date.now()
+function review(filter='due'){
+ focusSet=filter
+ let keys=[...qkeys,...dkeys,...Q.flatMap((x,i)=>noteRows(i).map(n=>n.k))]
+ let match=k=>filter==='saved'?db.pins[k]:filter==='drafts'?db.draft[k]:filter==='all'?!!mark(k).status:due(k)
+ let qs=Q.map((q,i)=>match('q'+q.num)?row(i,filter==='drafts'?"writeScreen('q"+q.num+"',"+i+")":''):'').join('')
+ let ds=D.filter(d=>match(d.id)).map(d=>filter!=='drafts'?termRow(d):button(esc(d.title),"writeScreen('"+d.id+"',lessonIndex)",'outline full')).join('')
+ let notesList=Q.map((q,i)=>noteRows(i).map((n,j)=>match(n.k)?button('Question '+q.num+' · Passage '+(j+1)+arrow,'practiceNotes('+i+','+j+')','outline full'):'').join('')).join('')
+ paint('review',`<div class="eyebrow">STUDY RECORD</div><h1>Review</h1>
+ <div class="totals">${[[qkeys,'Questions'],[dkeys,'Terms']].map(([a,name])=>'<div><small>'+name+'</small><h2>'+totalGood(a)+' / '+a.length+'</h2>'+meter(totalGood(a),a.length)+'<p>'+a.filter(k=>mark(k).status==='exact').length+' exact in writing</p></div>').join('')}</div>
+ <p class="fine">Oral recall is self-assessed. Written answers are checked against the document. Review intervals are 1, 3, 7, 14 and 30 days.</p>
+ <div class="seg">${['due','saved','drafts','all'].map((v,i)=>control(['Due','Saved','Drafts','History'][i],"review('"+v+"')",filter===v)).join('')}</div>
+ ${qs?'<h2>Questions</h2><div class="list">'+qs+'</div>':''}${ds?'<div class="head"><h2>Terms</h2>'+(filter==='due'?button('Review cards','makeDeck(4)','plain'):'')+'</div><div class="list">'+ds+'</div>':''}
+ ${notesList?'<h2>Notes</h2>'+notesList:''}
+ ${!keys.some(match)?'<p class="instruction">'+(filter==='due'?'Nothing is due yet.':'No entries yet.')+'</p>':''}`,'review')
+}
+function settings(){
+ paint('settings',`<div class="eyebrow">LEXI　/　4.1</div><h1>Settings</h1>${settingPanel()}
+ <article class="paper standalone"><h3>Reading size</h3><div class="seg">${[16,18,21].map(x=>control(x+' px','setting(0,'+x+')',db.font===x)).join('')}</div>
+ <div class="prose">${esc(Q[0].blocks[0].en)}</div>
+ <h3>Audio speed</h3><div class="seg">${[.8,1,1.15].map(x=>control(x+'×','setting(1,'+x+')',db.rate===x)).join('')}</div>
+ <p class="fine">Offline synthetic speech. Pronunciation of names, stress marks and phonetic symbols may vary. Use the printed text as your reference.</p>
+ <h3>Written recall</h3><div class="seg">${control('Words','setting(2,false)',!db.strict)}${control('Strict','setting(2,true)',db.strict)}</div>
+ <p class="fine">Words checks every word in order. Strict also checks case and punctuation. Both ignore differences in spacing.</p></article>
+ <article class="paper standalone"><h3>Daily reminder</h3><div id="clock"></div></article>
+ ${button('Original notes '+arrow,'original()','outline full')}`,'settings')
+ updateReminder()
+}
+function setting(index,value){
+ let y=scrollY;db[['font','rate','strict'][index]]=value;save();settings();window.scrollTo(0,y)
+}
+function updateReminder(){
+ if(!$('#clock'))return
+ if(!dev?.time){$('#clock').textContent='Available on Android.';return}
+ const t=dev.time(),m=t<0?1080:t
+ $('#clock').innerHTML='<p class="fine">'+(t<0?'Off':'Scheduled for '+num(m/60|0)+':'+num(m%60))+'</p><div class="tools"><input type="time" aria-label="Reminder time" id="when" value="'+num(m/60|0)+':'+num(m%60)+'">'+button(t<0?'Enable':'Save time','setClock()','primary')+'</div>'+(t>=0?button('Turn off','dev.change(-1)','plain endLink'):'')+(!dev.allowed()?button('Allow notifications in Android','dev.settings()','outline full'):'')
+}
+function setClock(){
+ if(!$('#when').value)return
+ let [h,m]=$('#when').value.split(':').map(Number)
+ dev.change(h*60+m)
+}
+function backToMap(){
+ if(page==='home')return false
+ if(page==='guided'){openLesson(lessonIndex,'Recall');return true}
+ if(page==='note'||page==='write'&&testing.k[0]==='q')openLesson(lessonIndex)
+ else if(page==='write'&&testing.k[0]==='r')practiceNotes(lessonIndex,db.index['notes'+lessonIndex])
+ else if(page==='write')termPage(+testing.k.slice(1)-1)
+ else if(['card','finished','term'].includes(page))terms()
+ else home()
+ return true
+}
+window.addEventListener('pagehide',save)
+const foxDrawing=`<svg viewBox="0 0 220 204" class="lex" aria-hidden="true">
+<ellipse class="shadowFox" cx="105" cy="188" rx="68" ry="10" fill="#281345" opacity=".22"/>
+<g class="hop"><g class="tailFox"><path fill="#d94a1e" d="M111 156Q154 161 164 112L199 114Q214 191 119 177Z"/><path fill="#ff8834" d="M127 161Q161 145 164 111L197 106Q211 175 127 171Z"/><path fill="#ffefd7" d="M159 128Q158 102 190 82Q188 97 202 108L207 134L187 127L180 137Z"/><path d="M168 114Q176 93 190 82Q186 109 197 119Z" fill="#fffdf3"/></g>
+<rect x="61" y="115" width="87" height="70" rx="34" fill="#fc752f"/><ellipse cx="104" cy="155" rx="26" ry="23" fill="#fff4dd"/>
+<path stroke="#672738" stroke-width="16" stroke-linecap="round" class="legA" d="M77 181h8"/><path class="legB" d="M123 181h8"/>
+<g stroke="#db5121" stroke-width="19" stroke-linecap="round"><path class="pawL" d="M67 139l-14 17"/><path class="pawR" d="M141 139l14 17"/></g>
+<path class="scarf" d="M74 126L31 157L57 156L59 168L91 126" fill="#06a599"/><rect x="56" y="111" width="97" height="28" rx="14" fill="#00b6a8"/><rect x="57" y="111" width="95" height="22" rx="11" fill="#38e6c6"/>
+<g class="headFox">
+<g class="earL"><path fill="#ff9e38" d="M37 85Q16 3 48 30L86 58Z"/><path fill="#b84135" d="M44 76L39 39Q51 44 69 62Z"/></g>
+<g class="earR"><path fill="#ff9e38" d="M171 85Q192 3 160 30L122 58Z"/><path fill="#b84135" d="M164 76L169 39Q157 44 139 62Z"/></g>
+<path fill="#f46a28" d="M38 73Q102 27 170 73L187 105Q173 134 104 134Q35 134 21 105Z"/>
+<path fill="#ff9032" d="M38 73Q102 27 170 73L187 105Q155 130 104 127Q53 130 21 105Z"/>
+<path fill="#ffb143" d="M55 64Q100 43 148 61Q102 50 55 64"/>
+<path fill="#fff5de" d="M21 105Q54 82 104 110Q154 82 187 105Q160 135 104 131Q48 135 21 105Z"/>
+<path stroke="#ff9d89" stroke-width="8" stroke-linecap="round" d="M49 105h10m90 0h10"/>
+<g class="gaze"><g class="blink" fill="#39203c"><ellipse cx="70" cy="86" rx="9" ry="12"/><ellipse cx="138" cy="86" rx="9" ry="12"/><path d="M67 82h1m67 0h1" stroke="white" stroke-width="6" stroke-linecap="round"/></g></g>
+<g class="yip"><path d="M60 88q10-16 20 0m48 0q10-16 20 0" fill="none" stroke="#43213a" stroke-width="6" stroke-linecap="round"/><path fill="#55243c" d="M90 110h28q-14 32-28 0"/><path d="M97 121q7-7 14 0-7 8-14 0" fill="#ff8792"/></g>
+<path fill="#39203c" d="M95 99Q104 94 113 99Q104 115 95 99Z"/>
+<path class="smile" d="M94 111q10 10 20 0" stroke="#40213c" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+<circle class="surprise" cx="104" cy="117" r="5" fill="#412039"/>
+</g></g></svg>`
+const stock=[
+ ['hint','Подсказка',30],
+ ['hat','Корона',100],
+ ['glow','Радужный след',150],
+ ['cape','Плащ звездочёта',250],
+ ['freeze','Заморозка серии',300],
+ ['sky','Северное сияние',500],
+ ['buddy','Дракончик Мятка',1000],
+ ['moon','Лунный лис',2000]
+]
+const groups=['Все категории','Помощь','Головные уборы','Очки','Одежда','Облики','Питомцы','Следы','Фоны','Звуки']
+const about=[]
+const cat={hint:1,freeze:1,hat:2,cape:4,moon:5,buddy:6,glow:7,sky:8},data={}
+function addItems(prefix,g,items){
+ items.forEach(([title,cost,...d],i)=>{let key=prefix+i;cat[key]=g;data[key]=d;stock.push([key,title,cost,about[g]])})
+}
+const color=x=>x.startsWith('#')?x:'#'+x
+function P(d,f,s='',w=4){return '<path d="'+d+'" fill="'+(f?color(f):'none')+'" '+(s?'stroke="'+color(s)+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+w+'"':'')+'/>'}
+function O(x,y,r,f,s='',w=4){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(f?color(f):'none')+'" '+(s?'stroke="'+color(s)+'" stroke-width="'+w+'"':'')+'/>'}
+function textIcon(x,y,z,f,s){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'" font-weight="900" text-anchor="middle" fill="'+color(f)+'">'+s+'</text>'}
+const mirrored=x=>x+'<g transform="translate(208 0) scale(-1 1)">'+x+'</g>'
+addItems('cap',2,[
+ ['Ягодный берет',70,P('M46 41Q43 8 103 12Q147 7 162 25Q150 51 59 56Z','d82f68')+O(96,10,7,'ba1a54')+P('M61 52L147 43',0,'94234f',10)],
+ ['Зелёный козырёк',80,P('M55 56Q61 10 104 11Q148 11 151 52Z','16b797')+P('M55 48L149 44Q176 48 185 60H101Z','097573')+textIcon(103,42,26,'fffdd2','L')],
+ ['Бант в горошек',65,P('M102 39Q46 -9 58 51Q61 72 102 39Q154 76 149 29Q148 3 102 39','fa4182')+O(104,40,13,'c42160')+mirrored(O(74,31,5,'fffdee')+O(80,48,4,'fffdee'))],
+ ['Поварской колпак',95,P('M64 54L59 32C24 19 67 -8 81 11Q102 -13 128 11C163 -3 178 23 149 35L143 55Z','fffdf4','c5bfe2')+P('M64 42H144',0,'dcd5e6',7)],
+ ['Ковбой',125,P('M56 50L66 8Q104 28 142 8L151 50Z','b95c25')+P('M59 38H148',0,'643042',10)+P('M25 35Q95 57 184 35Q132 86 25 35','e59441')+textIcon(104,49,26,'fff479','★')],
+ ['Панды',105,P('M51 58Q53 10 104 10T157 58Z','fffafa')+mirrored(O(63,21,18,'332946')+O(82,39,9,'332946')+O(80,37,3,'ffffff'))+O(104,48,5,'332946')],
+ ['Викинг',170,mirrored(P('M69 53Q22 52 19 0Q35 26 74 25','ffefc2'))+P('M54 57Q59 7 104 8Q149 7 154 57','7386aa')+P('M104 9V48M50 54H158',0,'ffc147',11)],
+ ['Розовый пончик',135,O(104,31,34,'cc7433')+O(104,28,30,'ff93c2')+O(104,28,12,'733859')+P('M85 17l4 4M117 12l5 4M93 43l5 4M121 35l4-3',0,'fff296',5)],
+ ['Цветочная поляна',90,Array.from({length:5},(_,i)=>O(48+i*28,49-Math.sin(i*.78)*13,16,['fb7398','fffada','cfa2ff'][i%3])+O(48+i*28,49-Math.sin(i*.78)*13,7,'ffb016')).join('')],
+ ['Пират',180,P('M32 58L43 25Q75 43 79 15Q104 -6 129 15Q137 39 166 25L176 58Z','2c2547','ebb959')+textIcon(104,48,37,'ffffff','☠')],
+ ['Рожки оленя',145,mirrored(P('M70 56Q41 35 48 3M49 32L26 18M49 21L65 8',0,'8a442a',10)+O(72,49,10,'eb3555'))],
+ ['Космонавт',300,O(104,87,87,'86dfff22','d9f7ff',9)+P('M38 61Q47 30 80 21',0,'ffffff',9)+mirrored(O(19,81,12,'796cd4'))],
+ ['Вишенки',95,P('M66 46L106 7 123 49M107 7Q139 -2 142 21Z','3eb36a','1c9963',5)+O(67,44,18,'c42649')+O(121,46,16,'fb4060')+O(62,38,5,'fff0ed')+O(116,40,4,'fff0ed')],
+ ['Самурай',310,P('M45 58Q51 11 104 19Q159 10 164 58Z','20234d')+P('M40 1Q104 81 168 1Q104 115 40 1','ffce51')+O(104,43,12,'c42852')],
+ ['Наушники',140,P('M22 84C21 -26 187 -26 186 84',0,'443381',12)+mirrored(P('M34 59Q2 59 7 98L32 108Z','7866ff','382665')+O(19,83,8,'29dfec'))],
+ ['Праздничный конус',115,P('M66 54L109 0 145 54Z','8656db')+O(109,7,9,'fdfa70')+P('M86 32L120 22M74 48L129 34',0,'ff85ba',7)]
+])
+addItems('lens',3,[
+ ['Профессор',75,'432044','ffffff12',0],['Пиксель',115,'281e46','1f1b3c',1],['Сердечки',120,'d52468','ff609f66',2],['Звёзды диско',165,'fcaf25','ffd45166',3],['Кошачий глаз',105,'873567','ee71c866',4],['Монокль',95,'955524','fff6cf33',5],['Авиатор',140,'c58324','5869a1aa',6],['Шестиугольники',110,'1e897a','88ffec44',7],['Кибервизор',220,'4a259d','5febff99',8],['Кино 3D',145,'ffffff','ef3477aa',9],['Маска героя',175,'213053','223358',10],['Подмигивание',85,'543147','301c45',11]
+])
+function glasses([s,f,i]){
+ let d=['','M42 70H98V92H90V104H52V96H42Z','M70 111C13 71 59 52 70 72C85 49 126 78 70 111','M70 54L80 74 103 77 86 93 90 114 70 103 48 114 53 92 37 77 60 74Z','M97 81Q58 67 34 61Q57 125 91 97Z','','M39 79Q41 64 94 72Q103 115 65 109Q38 105 39 79','M40 85L55 61H85L100 85 85 109H55Z','M27 67H181L166 103H42Z','M40 67H97V104H40Z','M19 54L105 78V87L68 116 38 102Z',''][i]
+ let link=P('M96 82Q104 77 112 82',0,s,5)
+ if(i===5)return O(70,86,24,f,s,5)+P('M48 98Q21 133 63 156',0,s,3)
+ if(i===8)return P(d,f,s,5)+P('M48 91L57 75M59 91L68 75',0,'ffffff',4)
+ if(i===11)return P('M32 64L97 96M90 74L154 51',0,s,5)+O(70,86,25,f,s)+textIcon(70,94,23,'ffffff','×')
+ if(i===9)return link+P(d,f,s,6)+P('M111 67H168V104H111Z','239bffbb',s,6)
+ return link+mirrored((i===0?O(70,86,25,f,s,5):P(d,f,s,5))+(i===10?O(70,86,10,'ffffff'):P('M54 82L60 75',0,'ffffff',4)))
+}
+addItems('coat',4,[
+ ['Свитер с сердцем',135,'ee466c','fff1cd','♥'],['Дождевик',105,'ffcb39','81461b','☂'],['Матроска',125,'295bb3','fff7df','⚓'],['Фрак',160,'282440','ffffff','◆'],['Зимний пуховик',195,'7b64f1','b9f1fb','❄'],['Доспехи',310,'5779a2','fff6c1','⚔'],['Костюм ниндзя',200,'36395b','ed4252','✦'],['Кимоно',235,'cc5293','ffe4bb','✿'],['Зелёная мантия',185,'098660','fcdf64','☘'],['Спортивная форма',110,'eb6530','ffffff','7'],['Крылья бабочки',420,'8452ee','fb96d7','♦'],['Крылья ангела',480,'f6fcff','5195da','★']
+])
+function coatOn(art,[f,s,sym],i){
+ const trim=['M78 163L88 171 99 163 110 171 121 163 131 171','M104 133V176','M75 143H133M77 155H131M78 167H130','M86 129L104 156 122 129','M72 141H138M76 155H132M79 168H129','M81 135L104 168 127 135','M81 130L127 171M76 166H132','M126 130L84 170M71 155H137','M80 130L76 171M128 130L132 171','M72 140V163M136 140V163'][i]
+ let back=i>=10?mirrored(P(i===10?'M88 160C-6 146 16 80 42 100Q75 114 88 160C17 207 5 147 88 160':'M92 154Q47 141 17 95Q7 130 34 141L16 139Q27 169 66 166L50 179Z',f,s)+P('M44 120L78 155',0,s,5)):i===8?P('M65 129L26 187 101 173 177 187 143 129Z',f,s):''
+ let front=P('M73 122Q104 134 135 122L148 167Q103 186 61 167Z',f)+ (trim?P(trim,0,s,i===2?6:3):'')+O(104,154,15,i===3?'c3315b':f)+textIcon(104,161,22,s,sym)
+ if(i===3)front+=P('M85 127L104 136 123 127V145L104 136 85 145Z','fc4b61')
+ return art.replace('<rect x="61" y="115"',back+'<rect x="61" y="115"').replace('<path class="scarf"',front+'<path class="scarf"').replace('#38e6c6','#'+f).replace('#00b6a8','#'+s)
+}
+addItems('fur',5,[
+ ['Клубничный мусс',180,'ff89aa','d13778','fff2e1'],['Лагуна',220,'21ccce','1254ad','c6f7ee'],['Шоколад',140,'a05938','5a2c39','fff1c8'],['Панда',295,'f1f0fb','383448','eeeefc'],['Тигрёнок',270,'ffb348','80351f','fff6e3'],['Лаванда',215,'b091ff','6840bc','feeaff'],['Золотая рысь',380,'ffc73c','cc5b0d','fff7b2'],['Ночной космос',620,'686ac5','242164','ccc8ff'],['Песчаный фенек',160,'f9c481','c6815f','fff4e6'],['Арбуз',245,'f76b69','268963','daf997'],['Мятное облако',260,'7ee4bd','2a967e','fffdeb'],['Огненная комета',750,'ff6531','a30e51','ffdf64']
+])
+function newFur(art,[f,s,h],i){
+ for(let a of ['ff9032','ff9e38','fc752f','ff8834'])art=art.split('#'+a).join('#'+f)
+ for(let a of ['d94a1e','f46a28','b84135','db5121'])art=art.split('#'+a).join('#'+s)
+ let marks=[mirrored(P('M78 64l-7-8 12 0Z',s)),P('M86 59Q104 83 122 59Q103 69 86 59',h),O(104,64,6,h),mirrored(O(70,86,19,s)),mirrored(P('M54 66L73 68 65 58M34 84L57 92 40 76M90 55L97 75 98 54',s)),textIcon(104,76,21,h,'✿'),mirrored(O(48,85,5,s)+O(55,74,3,s)+O(85,65,4,s)),starMark(),mirrored(P('M47 70L57 57 39 44Z',h)),mirrored(O(80,66,3,s)+O(94,71,3,s)+O(47,86,3,s)),O(99,64,7,h)+O(108,60,8,h)+O(116,65,5,h),P('M106 78L115 54 102 62 96 53 95 70Z',h)][i]
+ return art.split('#fff5de').join('#'+h).replace('<g class="gaze">',marks+'<g class="gaze">')
+}
+function starMark(){return textIcon(104,76,26,'fff29c','✦')+mirrored(O(46,83,3,'ffeecc'))}
+addItems('pal',6,[
+ ['Котик Плюш',390,'ffb887','b75743'],['Зайка Луна',410,'fdf1ff','ee87ac'],['Пчёлка Жужа',270,'ffdd49','51395e'],['Сова Соня',450,'ba92fa','6e369b'],['Лягушонок Квак',280,'8cdd64','267858'],['Щенок Бублик',385,'ddb07c','9c4a34'],['Пингвин Лёд',480,'465594','ffa133'],['Китёнок Волна',500,'66c6ff','186cd1'],['Привидение Зефир',330,'eee8ff','8268ff'],['Цыплёнок Пик',230,'ffdb54','e58223'],['Аксолотль Моти',550,'ffaabe','d13a84'],['Бот Искра',650,'98dced','5152a9']
+])
+function buddyIcon(key){
+ if(!key)return ''
+ if(key==='buddy')return dragon
+ let [a,b]=data[key],i=+key.slice(3)
+ const ears=[
+ P('M22 51L18 9 50 31H70L102 9 98 51Z',a),
+ P('M42 43Q16 -4 40 4Q51 2 54 38M67 39Q68 0 85 5Q100 8 79 46',a,b),
+ P('M39 37Q7 -9 3 48L42 73H77L116 40Q111 -1 78 35Z','c5f8ff')+P('M49 32L39 13M71 32L81 13',0,b),
+ P('M15 13L33 71H87L105 13 61 39Z',b),
+ O(36,37,22,a)+O(84,37,22,a),
+ P('M39 26Q-1 25 6 79Q27 95 39 53M82 26Q124 25 114 79Q87 93 82 53',b),
+ P('M43 40L68 5 69 36Z',a),
+ P('M85 83Q89 27 119 27L113 47 120 62Z',b)+P('M52 32Q26 10 38 6M58 31Q68 -7 80 10',0,'b8f5ff',6),
+ P('M20 64V105L39 94 56 105 80 94 100 105V64Z',a),
+ P('M40 43L46 4 57 13 67 2 77 40Z',b),
+ P('M27 81L3 68 20 57 1 43 23 43 8 19 40 39H83L110 21 98 43 119 43 100 56 119 70 87 81Z',b),
+ P('M60 26V9',0,b,6)+O(60,9,7,'ffe670')+P('M15 54H104',0,b,23)
+ ][i]
+ let face=[
+ P('M4 62L32 66M7 79L32 71M116 62L88 66M114 80L88 71',0,b,3),
+ O(60,74,14,'ffffff')+O(60,70,6,b),
+ P('M37 88H83M41 100H79',0,b,6),
+ O(42,56,19,'fff6d8')+O(78,56,19,'fff6d8')+P('M50 68H70L60 79Z','ffa72b'),
+ O(38,45,14,'ffffec')+O(82,45,14,'ffffec'),
+ O(39,53,18,b)+O(60,73,13,'fff3d4'),
+ O(43,58,22,'ffffff')+O(77,58,22,'ffffff')+P('M47 64H73L60 76Z',b),
+ P('M24 77Q60 112 96 77Q61 94 24 77','fffdea'),
+ O(33,67,6,'ffa0b0')+O(87,67,6,'ffa0b0'),
+ P('M46 66L60 60 74 66 60 75Z',b),
+ O(28,66,6,b)+O(92,66,6,b),
+ '<rect x="22" y="35" rx="14" width="76" height="46" fill="#403f74"/>'
+ ][i]
+ let y=i===4?44:55
+ return '<svg class="mint" viewBox="0 0 120 112">'+ears+(i===11?'<rect x="14" y="24" rx="19" width="92" height="71" fill="#89d5ed"/>':O(60,64,40,a))+face+'<g class="palBlink">'+[40,80].map(x=>O(x,y,6,i===11?'92ffff':'302042')+O(x-1,y-2,2,'ffffff')).join('')+'</g>'+([3,6,9].includes(i)?'':P('M53 69Q60 78 67 69',0,i===11?'9dffff':'44214b',3))+'</svg>'
+}
+addItems('spark',7,[
+ ['Вишнёвое сердце',60,'♥','ff356d'],['Золотая пыль',70,'✦','ffb500'],['Снежинки',90,'❄','42b5ff'],['Мелодия',115,'♫','9d65ff'],['Сакура',110,'✿','ff7ac4'],['Лапки',95,'🐾','433e79'],['Мыльные пузыри',100,'○','14c2df'],['Молнии',125,'ϟ','ffbe44'],['Алмазы',170,'♦','6beada'],['Лунная дорожка',210,'☾','fff5ad']
+])
+addItems('weather',8,[
+ ['Первый снег',145,'❄','ffffff','536cb8'],['Звездопад',210,'✦','ffdc70','351b9b'],['Метеорный поток',285,'☄','fff1cd','6236aa'],['Розовый сад',155,'✿','ffd4eb','dc4069'],['Листопад',135,'🍁','ff9b40','ca581f'],['Фонарики',225,'🏮','ffbb22','74195e'],['Светлячки',170,'•','dcff48','194655'],['Дождик',140,'╱','acf2ff','234e80'],['Космос',390,'🪐','ffdcd1','3c197a'],['Облака',130,'☁','fffcec','65a9ef']
+])
+addItems('tune',9,[
+ ['Капли росы',75,'2c95be'],['Аркада',90,'6526bf'],['Полетели!',110,'29865c'],['Маленький вальс',160,'b24277'],['Колокольчики',135,'5258b1'],['Восточный сад',190,'a24224'],['Фанфары',235,'96591c'],['Закат',120,'377b86']
+])
+const itemKey=(g,n)=>Object.keys(g).find(k=>g[k]&&cat[k]===n)
+function put(g,key,on=true){
+ if(on&&cat[key]!==1)for(let k in g)if(cat[k]===cat[key])delete g[k]
+ g[key]=on;return g
+}
+function artFor(art,gear,t){
+ const hat=itemKey(gear,2),gl=itemKey(gear,3),coat=itemKey(gear,4),fur=itemKey(gear,5)
+ if(fur&&fur!=='moon')art=newFur(art,data[fur],+fur.slice(3))
+ if(coat&&coat!=='cape')art=coatOn(art,data[coat],+coat.slice(4))
+ const head=hat?(hat==='hat'?crown:data[hat][0]):''
+ return art.replace('</g></g></svg>','<g class="costume">'+head+(gl?glasses(data[gl]):'')+'</g></g></g></svg>')
+}
+function weatherArt(key){
+ if(!key)return ''
+ if(key==='sky')return '<i class=mist></i>'
+ let [ico,col,sky]=data[key],idx=+key.slice(7)
+ return '<span class="skyfx skyfx'+idx+'" style="--wash:#'+sky+';color:#'+col+'">'+Array.from({length:idx>7?4:14},(_,j)=>'<i style="left:'+(j*29+6)%98+'%;top:'+(j*37+12)%80+'%;animation-delay:-'+j*.57+'s;font-size:'+(idx>7?24+6*j:11+(j*7%10))+'px">'+ico+'</i>').join('')+'</span>'
+}
+const crown=`<g class="diadem"><path d="M62 50L46 5 84 26 104 -2 124 26 162 5 147 50Z" fill="#f09913"/><path d="M64 46L49 7 85 34 104 0 124 34 159 7 145 46Z" fill="#ffdf4a"/><rect x="58" y="44" width="92" height="13" rx="6" fill="#ffaf27"/><path d="M65 46H142" stroke="#fff9b4" stroke-width="5"/><path d="M104 21L116 36 104 51 92 36Z" fill="#e52b66" stroke="#fff4b1" stroke-width="4"/><g fill="#ffec74"><circle cx="47" cy="6" r="6"/><circle cx="104" cy="0" r="6"/><circle cx="162" cy="6" r="6"/></g></g>`
+const dragon=`<svg viewBox="0 0 120 114" aria-hidden="true" class="mint"><g class="wing"><path d="M62 61Q94 29 116 48L103 62 110 75 84 84Z" fill="#92d1ff"/><path d="M64 65Q25 23 3 48L14 64 7 79 42 89Z" fill="#80c0ff"/></g><path d="M58 66Q84 102 110 79Q98 111 53 102Z" fill="#007f94"/><ellipse cx="58" cy="82" rx="24" ry="25" fill="#13c3a5"/><ellipse cx="58" cy="86" rx="14" ry="18" fill="#fbf4a8"/><path d="M25 42L19 5 47 28H71L99 5 92 44Z" fill="#ffd45c"/><rect x="21" y="20" width="76" height="59" rx="26" fill="#43ecd0"/><path d="M44 21L51 7 59 14 67 5 73 22" fill="#15bfad"/><g fill="#27244f"><ellipse cx="40" cy="46" rx="5" ry="8"/><ellipse cx="77" cy="46" rx="5" ry="8"/></g><ellipse cx="58" cy="64" rx="22" ry="14" fill="#ceffdc"/><path stroke="#25667b" stroke-width="4" stroke-linecap="round" fill="none" d="M51 60h1m12 0h1m-13 8q6 5 12 0"/></svg>`
+const cape='<path fill="#6230a9" stroke="#ffce72" stroke-width="4" d="M62 123L31 181Q99 161 164 184L142 122Z"/><path fill="#ffe684" d="M51 148l3 7 6 2-6 2-3 7-2-7-6-2 6-2Z"/>'
+function dressed(m='',t=-1,gear=db.lexi.wear){
+ let art=foxDrawing
+ if(gear.moon){
+  for(let [a,b] of Object.entries({'#ff9032':'#eeeaff','#ff9e38':'#cbd7ff','#f46a28':'#9689e9','#ff8834':'#928ae5','#d94a1e':'#6255b0','#b84135':'#4062bb','#fc752f':'#a2a3ff','#db5121':'#7778cf','#38e6c6':'#fedd72','#00b6a8':'#d18a30'}))art=art.split(a).join(b)
+  art=art.replace('<g class="gaze">','<path d="M111 62a10 10 0 1 1 -12 -3 8 8 0 0 0 12 3" fill="#d49020"/><g class="gaze">')
+ }
+ if(gear.cape)art=art.replace('<rect x="61" y="115"',cape+'<rect x="61" y="115"').replace('#38e6c6','#a888ff').replace('#00b6a8','#5026ae').replace('<g class="headFox">','<path fill="#662aca" stroke="#482086" stroke-width="2" d="M61 133L89 139 66 172 49 167ZM145 133L119 139 143 171 159 167Z"/><circle fill="#ffda64" cx="105" cy="137" r="9"/><g class="headFox">')
+ art=artFor(art,gear,t)
+ return '<span class="pet '+m+'" data-dress="'+t+'">'+art+'</span>'
+}
+addItems('uni',2,[
+ ['Конфедератка',50,P('M59 27H150V53Q104 40 59 53Z','251d48')+P('M14 24L102 -1 194 24 103 46Z','433378','281d58',4)+P('M103 22L172 27V55',0,'ffd453',4)+O(103,22,6,'ffd453')+O(172,54,5,'ffd453')+P('M172 52L165 74Q172 78 179 74Z','ffb331')],
+ ['Лавровый венок',150,mirrored(P('M103 54Q46 51 39 15',0,'a36a18',4)+[0,1,2,3,4].map((n)=>'<g transform="translate('+(45+7*n+1.5*n*n)+' '+(29+10*n-.98*n*n)+') rotate('+(32+12*n)+')">'+P('M0 0Q-16 -5 -11 -19Q1 -14 0 0','ffd54e')+P('M1 0Q-1 -14 11 -18Q15 -4 1 0','fff292')+'</g>').join(''))+O(104,54,6,'e3a322')]
+])
+stock.unshift(...stock.splice(-2))
+const day41=()=>{let n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/86400000}
+function setupLexi(){
+ if(!db.lexi){
+  let older={},sound={}
+  try{older=JSON.parse(dev?.priorProfile?.()||'{}').g||JSON.parse(localStorage.fox1||'{}')}catch{}
+  try{sound=JSON.parse(localStorage.lexiAudio||'{}')}catch{}
+  const bag=older.purse||{}
+  let history=Object.entries(db.marks).filter(([k,m])=>passed(k))
+  let p=db.lexi={wear:bag.wear||{},owned:bag.owned||{},balance:bag.balance??older.xp??0,xp:older.xp||0,days:older.days||0,last:older.last||0,ledger:{},quiet:sound.enabled===false||sound.keys===false,volume:sound.level??45,calm:localStorage.motionMode==='calm'||matchMedia('(prefers-reduced-motion: reduce)').matches}
+  for(let k of Object.keys(p.wear))if(p.wear[k])p.owned[k]=true
+  for(let [k,m] of history.sort((a,b)=>a[1].when-b[1].when)){
+   let then=new Date(m.when||Date.now())
+   addCredit(k,m.status,Date.UTC(then.getFullYear(),then.getMonth(),then.getDate())/86400000)
+  }
+  save()
+ }
+ applyLook()
+}
+function applyLook(){
+ document.body.classList.toggle('lexiUI',!db.lexi.classic)
+ document.body.classList.toggle('quietUI',!!db.lexi.calm)
+}
+const xp41=(k,status)=>k[0]==='q'?(status==='exact'?50:30):k[0]==='d'?(status==='exact'?15:10):5
+function addCredit(k,status,day=day41()){
+ let p=db.lexi
+ if(!['exact','oral'].includes(status))return 0
+ if(day>p.last){p.days=day===p.last+1?p.days+1:1;p.last=day}
+ if(day!==day41()){let x=xp41(k,status);p.xp+=x;p.balance+=x;return x}
+ if(p.ledger.date!==day)p.ledger={date:day}
+ let n=Math.max(0,xp41(k,status)-(p.ledger[k]||0))
+ p.xp+=n;p.balance+=n;p.ledger[k]=(p.ledger[k]||0)+n;return n
+}
+const streak41=()=>day41()-db.lexi.last<=1?db.lexi.days:0
+let sfxTag=0
+function sound41(name,gain=1,force=false){
+ sfxTag++
+ let p=db.lexi
+ if(!dev?.sound||p.classic||(!force&&(p.quiet||audio))||!p.volume)return
+ dev.sound(name,Math.round(p.volume*gain),100)
+}
+document.addEventListener('click',ev=>{
+ let el=ev.target.closest('button,summary')
+ if(!el||el.disabled||el.classList.contains('voice')||el.closest('.prefs41'))return
+ let stamp=sfxTag
+ setTimeout(()=>{if(sfxTag===stamp)sound41(el.closest('nav')?'nav':el.matches('summary')||el.classList.contains('gap')?'flip':'tap',.62)},0)
+},true)
+function animate41(el){
+ if(!el||db.lexi.calm)return
+ el.classList.remove('happy')
+ void el.offsetWidth
+ el.classList.add('happy')
+ sound41('pair',.52)
+ setTimeout(()=>el.classList.remove('happy'),1100)
+}
+document.addEventListener('pointerdown',ev=>{
+ let p=db.lexi,k=itemKey(p.wear,7)
+ if(p.calm||p.classic||!k||!ev.target.closest('button'))return
+ let dot=document.createElement('span')
+ dot.className='touchStar'
+ dot.textContent=k==='glow'?'✦':data[k][0]
+ dot.style.left=ev.clientX+'px';dot.style.top=ev.clientY+'px';dot.style.color=k==='glow'?'#9265ef':'#'+data[k][1]
+ document.body.append(dot);setTimeout(()=>dot.remove(),650)
+})
+const sparkLogo='<svg viewBox="0 0 24 24" fill="#ffc334" width="17" height="19" aria-hidden="true"><path stroke="#e99108" stroke-linejoin="round" stroke-width="1.5" d="M12 2L3 14h8l-1 8 11-13h-8l3-7Z"/></svg>'
+const flameLogo='<svg viewBox="0 0 24 24" width="18" height="19" aria-hidden="true"><path fill="#fa6a31" d="M11 1Q18 7 15 11Q18 10 18 7C25 17 18 23 12 23C4 23 1 16 6 9Q6 13 9 13Q7 7 11 1"/><path fill="#ffc02d" d="M10 22Q4 19 11 13Q11 17 13 16Q15 14 14 12Q20 21 10 22"/></svg>'
+const book41=`<svg viewBox="0 0 160 60" aria-hidden="true" class="openBook"><path fill="#382175" d="M5 26H155L158 51L89 56Q80 62 70 56L2 50Z"/><path fill="#e69f36" d="M9 22L151 21L154 48L86 53Q80 58 74 53L6 47Z"/><path fill="#ece0c1" d="M14 16L146 16L151 45L80 51L10 44Z"/><path fill="#fffdf4" d="M18 10Q54 6 80 21L80 49Q57 37 10 41Z"/><path fill="#fff0d6" d="M143 10Q108 6 80 21V49Q103 39 150 41Z"/><path stroke="#cfb49f" stroke-linecap="round" stroke-width="1.6" fill="none" d="M23 18Q44 15 69 23M21 24Q44 21 69 29M20 30Q44 27 57 32M92 24Q115 16 137 19M92 30Q115 22 136 25M92 36Q115 28 126 30"/><path d="M118 33L129 32L134 55L127 52L122 57Z" fill="#fe7161"/></svg>`
+const window41=`<svg class="studyWindow" viewBox="0 0 210 235" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+ <linearGradient id="glass41" x2="0" y2="1"><stop stop-color="#846aff"/><stop offset=".46" stop-color="#efa2d5"/><stop offset=".8" stop-color="#ffd495"/></linearGradient>
+ <clipPath id="arch41"><path d="M49 202V94a73 73 0 0 1 146 0V202Z"/></clipPath>
+ </defs>
+ <path d="M41 204V94a81 81 0 0 1 162 0V204Z" fill="#372284" stroke="#a795fd" stroke-width="2"/>
+ <g clip-path="url(#arch41)">
+ <path d="M0 0H210V219H0Z" fill="url(#glass41)"/>
+ <circle cx="142" cy="69" r="34" fill="#ffdeb3" opacity=".28"/><circle cx="142" cy="69" r="25" fill="#fff0b5"/>
+ <path d="M165 76q7-11 20-6q9-22 26-9v17H158M43 90q16-10 23-6q13-19 26 0q18-1 20 9H43" fill="#ffe1df" opacity=".82"/>
+ <path fill="#916cbe" d="M35 126L54 126V106L65 94L75 106V141H126V123H159V103H165V82L169 69L173 82V103H179V120H186V110H205V220H40Z"/>
+ <path stroke="#6846af" fill="none" stroke-width="5" d="M122 18V164M45 95H203"/>
+ <path fill="#fff4cc" d="M73 56l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM98 42l1 3 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+ </g>
+ <path d="M0 194H210V235H0Z" fill="#43309c"/><path d="M0 194H210V207H0Z" fill="#ab87e8"/>
+ <path d="M0 207H210" stroke="#7353bd" stroke-width="4"/>
+ <g transform="translate(167 170)"><rect width="61" height="24" rx="4" fill="#5633b1"/><rect x="4" y="4" width="58" height="15" rx="3" fill="#ffe2c5"/><rect x="8" y="-19" width="56" height="19" rx="4" fill="#31aeab"/><rect x="12" y="-15" width="53" height="11" rx="3" fill="#fff1d2"/></g>
+ </svg>`
+function readingFox(){
+ return '<span class="windowZone">'+window41+weatherArt(itemKey(db.lexi.wear,8))+'</span><button aria-label="Lexi" class="reader" onclick="animate41(this)">'+dressed() +book41+buddyIcon(itemKey(db.lexi.wear,6))+'</button>'
+}
+function lexMast(){
+ return `<div class="mast"><button class="brand41" onclick="profile()"><img src="fox.svg" alt="">Лекси</button><button class="xp41" aria-label="Lexi profile and rewards" onclick="profile()">${sparkLogo}${db.lexi.xp} XP <i></i>${flameLogo}${streak41()}</button>${button(icon('search',21),'searchPage()','plain searchIcon','aria-label="Search the notes"')}</div>`
+}
+function littleLex(mood='',size=''){
+ return db.lexi.classic?'':'<span aria-hidden="true" class="littleLex '+size+'">'+dressed(mood)+'</span>'
+}
+function settingPanel(){
+ let p=db.lexi
+ return `<article class="paper standalone prefs41"><h3>Appearance</h3>
+ <div class="seg">${control('Lexi',"pref41('classic',false)",!p.classic)}${control('Classic',"pref41('classic',true)",p.classic)}</div>
+ ${p.classic?'':'<h3>Motion</h3><div class="seg">'+control('Animated',"pref41(\'calm\',false)",!p.calm)+control('Still',"pref41(\'calm\',true)",p.calm)+'</div><h3>Button sounds</h3><div class="seg">'+control('On',"pref41(\'quiet\',false)",!p.quiet)+control('Off',"pref41(\'quiet\',true)",p.quiet)+'</div>'+(!p.quiet?'<input aria-label="Effects volume" type="range" min="0" max="100" step="5" value="'+p.volume+'" onchange="db.lexi.volume=+this.value;save();sound41(\'pick\',.8)">':'')}${p.classic?'':button('Customise Lexi '+arrow,'profile()','outline full')}</article>`
+}
+function pref41(k,v){
+ let y=scrollY;db.lexi[k]=v;save();applyLook();settings();window.scrollTo(0,y)
+ if(k==='quiet'&&!v)sound41('correct',.65)
+}
+let filter41=2,owned41=false,trying=-1
+function profile(){
+ trying=-1
+ paint('profile',header('Questions','home()')+'<div id="look"></div><div id="wardrobe"></div>','profile')
+ paintWardrobe()
+}
+function styles41(i){
+ const p=db.lexi,key=stock[i][0],gear={...p.wear}
+ return put(gear,key,!gear[key])
+}
+function paintWardrobe(){
+ const p=db.lexi,i=trying,trial=i>=0,key=trial?stock[i][0]:'',gear=trial?styles41(i):p.wear
+ let has=!!p.owned[key],active=p.wear[key],cash=p.balance
+ $('#look').innerHTML=`<div class="portrait">${weatherArt(itemKey(gear,8))}<div class="stats41"><h1>Лекси</h1><p>${sparkLogo} ${p.xp} XP</p><p>${flameLogo} ${streak41()} days</p><p><i class="token41"></i> ${cash}</p></div><div class="fullFox">${dressed('',-1,gear)}${buddyIcon(itemKey(gear,6))}</div></div>
+ ${trial?`<div class="try41"><b>${esc(stock[i][1])}</b><div class="tools">${button('Cancel','trying=-1;paintWardrobe()','outline')}${button(has?active?'Remove':'Use':'Buy · '+stock[i][2],'choose41()','primary',!has&&stock[i][2]>cash?'disabled':'')}</div>${!has&&stock[i][2]>cash?'<p class="fine">Earn '+(stock[i][2]-cash)+' more coins to unlock.</p>':''}</div>`:''}`
+ const headings=['','','Hats','Glasses','Clothes','Fur','Companions','Touch effects','Backgrounds','Sounds']
+ let goods=stock.map(([k,n,cost],index)=>{
+  if(cat[k]!==filter41||owned41&&!p.owned[k])return ''
+  let art=''
+  if(filter41<=5)art=dressed('',-1,put({},k))
+  if(filter41===6)art=buddyIcon(k)
+  if(filter41===7)art='<b style="color:#'+(data[k]?.[1]||'865cec')+'">'+(data[k]?.[0]||'✦')+'</b>'
+  if(filter41===8)art='<span class="swatch">'+weatherArt(k)+'</span>'
+  if(filter41===9)art='<b style="color:#'+data[k][0]+'">♫</b>'
+  return button('<span class="lookArt">'+art+'</span><span lang="ru">'+esc(n)+'</span><small>'+(p.wear[k]?'✓ On':p.owned[k]?'Owned':'<i class="token41"></i> '+cost)+'</small>','preview41('+index+')','lookItem '+(index===i?'chosen41':''))
+ }).join('')
+ $('#wardrobe').innerHTML=`<div class="seg">${control('Collection','owned41=false;trying=-1;paintWardrobe()',!owned41)}${control('Owned','owned41=true;trying=-1;paintWardrobe()',owned41)}</div>
+ <select aria-label="Customisation category" onchange="filter41=+this.value;trying=-1;paintWardrobe()">${headings.map((h,j)=>!h?'':'<option value="'+j+'" '+(j===filter41?'selected':'')+'>'+h+'</option>').join('')}</select>
+ <div class="goods41">${goods}</div>${goods?'':'<p class="fine">No items in this category yet.</p>'}
+ ${details('Study rewards','<p>Recall a question for 30 XP or write it exactly for 50. Definitions earn 10 or 15 XP. A passage from the notes earns 5 XP. Only the highest result for each item counts each day. Every XP adds one coin.</p><p>Coins are only used for customisation. All course materials are available from the start.</p>')}`
+}
+function preview41(n){
+ trying=n;paintWardrobe();window.scrollTo(0,0)
+ let k=stock[n][0]
+ if(cat[k]===9)sound41(k,.8,true)
+ if(cat[k]===7)notice((data[k]?.[0]||'✦')+'  '+stock[n][1])
+}
+function choose41(){
+ if(trying<0)return
+ let p=db.lexi,[k,name,cost]=stock[trying]
+ if(!p.owned[k]){
+  if(cost>p.balance)return
+  p.balance-=cost;p.owned[k]=true;sound41('purchase',.7)
+ }else sound41('saved',.6)
+ p.wear=styles41(trying);trying=-1;save();paintWardrobe()
+}
+function showCredit41(n){
+ if(!n||db.lexi.classic)return
+ document.querySelector('.earned41')?.remove()
+ const tag=document.createElement('span')
+ tag.className='earned41'
+ tag.innerHTML=sparkLogo+'+'+n+' XP <i class="token41"></i>+'+n
+ document.body.append(tag)
+ setTimeout(()=>tag.remove(),1350)
+}
+
+setupLexi();home()
+</script></body></html>

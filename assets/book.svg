@@ -1,0 +1,19 @@
+<svg viewBox="0 0 220 202" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs><linearGradient id="l" x2="1" y2=".2"><stop stop-color="#f8eaca"/><stop offset=".44" stop-color="#fff5df"/><stop offset="1" stop-color="#c5b493"/></linearGradient><linearGradient id="r" x2="1" y2=".2"><stop stop-color="#c4b391"/><stop offset=".33" stop-color="#f7ecd5"/><stop offset="1" stop-color="#fff7e2"/></linearGradient></defs>
+<g stroke="#c6a960" stroke-width=".8" opacity=".52"><circle cx="125" cy="104" r="77"/><circle cx="125" cy="104" r="83"/><path d="M22 104H220M125 9V200" stroke-dasharray="3 5"/></g>
+<g transform="translate(22 27) rotate(-13 97 89)">
+<path d="M7 56L95 66 179 56 184 152 108 171Q99 177 89 171L9 154Z" fill="#062c2d" opacity=".72"/>
+<path d="M3 47L91 61 182 46 184 149 108 165Q97 175 85 165L5 150Z" fill="#aa6238" stroke="#f4b770" stroke-width="2"/>
+<path d="M7 47L91 61 178 46 178 144 105 161Q96 173 87 161L9 145Z" fill="#d7bb8d" stroke="#906b46" stroke-width="1.5"/>
+<path d="M9 49Q57 44 94 63Q137 39 176 50L176 142Q134 139 94 160Q47 140 10 143Z" fill="#f3deb7" stroke="#ae9163"/>
+<path d="M10 41Q52 36 94 59Q137 35 175 42L175 138Q126 134 94 158Q53 136 10 139Z" fill="#f6e5c4" stroke="#b09a75"/>
+<path d="M11 33Q59 26 94 57L94 156Q54 128 11 135Z" fill="url(#l)"/>
+<path d="M94 57Q128 28 174 32L174 135Q134 128 94 156Z" fill="url(#r)"/>
+<g stroke="#9e8e75" stroke-linecap="round" stroke-width="1.2" opacity=".83">
+<path d="M22 51Q44 48 73 62M22 65Q51 63 81 79M22 71Q51 69 81 85M22 77Q51 75 81 91M22 83Q51 81 67 90M22 96Q51 94 81 110M22 102Q51 100 81 116M22 108Q51 106 81 122M22 114Q45 111 60 118"/>
+<path d="M107 67Q132 49 164 48M107 73Q132 55 164 54M107 79Q132 61 164 60M107 85Q132 67 164 66M107 91Q126 79 141 75M107 105Q132 87 164 86M107 111Q132 93 164 92M107 117Q132 99 164 98M107 123Q132 105 164 104M107 129Q124 117 148 112"/>
+</g>
+<path d="M144 33L144 150L150 142L156 146L156 32Z" fill="#b84f34"/><path d="M146 33V142" stroke="#eb9667" stroke-width="2"/>
+</g>
+<g fill="#eaca85"><path d="M70 10Q71 22 82 23Q71 24 70 36Q69 24 58 23Q69 22 70 10M195 119Q196 129 205 130Q196 131 195 141Q194 131 185 130Q194 129 195 119"/><circle cx="42" cy="48" r="2.5"/><circle cx="191" cy="22" r="2.5"/></g>
+</svg>

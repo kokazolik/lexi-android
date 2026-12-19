@@ -1,0 +1,24 @@
+Lexi 4.1 · Spoken study material
+Offline synthetic narration of the English text from Лексикология.docx.
+Piper en_US-ljspeech-medium
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium
+Public domain LJ Speech Dataset
+https://keithito.com/LJ-Speech-Dataset/
+
+Лекси 3.3 · Источники звуков
+Для игры использованы обработанные фрагменты из трёх библиотек с лицензией CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Kenney Vleugels — UI sound effects (click1–click5)
+https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+
+rubberduck — 100 CC0 SFX (paper_01–paper_04)
+https://opengameart.org/content/100-cc0-sfx
+
+Versilian Studios — VSCO 2 Community Edition
+Sam Gossner, Simon Dalzell, Elan Hickler / Soundemote
+https://github.com/sgossner/VSCO-2-CE
+https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE
+
+Музыкальные фразы, обработка и сведение для «Лекси».
+
