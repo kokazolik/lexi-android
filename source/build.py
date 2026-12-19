@@ -22,11 +22,11 @@ edit('<div class="hero"><img src="book.svg" alt=""><div>', '''<div class="hero">
 edit("+'Open lesson')","+'Open lesson')") if False else None
 edit("'resumeLast()','ivory')}</div></div>","'resumeLast()','ivory')}</div>${db.lexi.classic?'':readingFox()}</div>")
 edit('<strong>Full answer</strong>', '''<strong class="lessonMarker">${littleLex('','subtleFox')}Full answer</strong>''')
-edit('<article class="flash"><small>TERM ${num(d.num)}</small>', '''<article class="flash"><div class="cardID"><small>TERM ${num(d.num)}</small>${littleLex(side?'happy':'','cardFox')}</div>''')
+edit('<article class="flash"><small>TERM ${num(d.num)}</small>', '''<article class="flash" tabindex="-1" aria-label="${side?'Answer':'Prompt'}"><div class="cardID"><small>TERM ${num(d.num)}</small>${littleLex(side?'happy':'','cardFox')}</div>''')
 edit('<div class="studyBox"><small>FLASHCARDS', '''<div class="studyBox">${littleLex('','topicFox')}<small>FLASHCARDS''')
 edit('class="result ${r.correct?\'success\':\'\'}"><small>', '''class="result ${r.correct?'success':''}">${littleLex(r.correct?'happy':'oops','resultFox')}<small>''')
 edit("+'<h1>Set complete</h1>", "+littleLex('happy','finishFox')+'<h1>Set complete</h1>")
-edit('LEXI　/　4.0','LEXI　/　4.2')
+edit('LEXI　/　4.0','LEXI　/　4.3')
 edit('<h1>Settings</h1>', '''<h1>Settings</h1>${settingPanel()}
  ${dev?.checkUpdates?'<article class="paper standalone"><h3>App updates</h3>'+button('Check for updates','dev.checkUpdates()','outline full')+'</article>':''}''')
 edit("function openLesson(i,view='Read'){","function openLesson(i,view='Read'){")

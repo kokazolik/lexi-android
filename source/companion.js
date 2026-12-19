@@ -44,14 +44,64 @@ document.addEventListener('click',ev=>{
  let stamp=sfxTag
  setTimeout(()=>{if(sfxTag===stamp)sound41(el.closest('nav')?'nav':el.matches('summary')||el.classList.contains('gap')?'flip':'tap',.62)},0)
 },true)
-function animate41(el){
- if(!el||db.lexi.calm)return
- el.classList.remove('happy')
- void el.offsetWidth
- el.classList.add('happy')
- sound41('pair',.52)
- setTimeout(()=>el.classList.remove('happy'),1100)
+function greetLexi(reader) {
+ if (db.lexi.calm || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+ if (reader.classList.contains('peek')) return
+ reader.classList.add('peek')
+ const book = reader.querySelector('.openBook')
+ book.classList.remove('turn-page')
+ void book.offsetWidth
+ book.classList.add('turn-page')
+ sound41('flip', .62)
+ setTimeout(() => reader.classList.remove('peek'), 900)
 }
+
+function studyLight(hour = new Date().getHours()) {
+ return hour < 6 || hour >= 21 ? 'night' : hour < 11 ? 'morning' : hour < 17 ? 'day' : 'evening'
+}
+
+function refreshStudyLight() {
+ const window = document.querySelector('.windowZone')
+ if (window) window.dataset.light = studyLight()
+}
+setInterval(refreshStudyLight, 30000)
+document.addEventListener('visibilitychange', refreshStudyLight)
+
+async function revealCard(revealButton) {
+ const front = document.querySelector('.flash')
+ if (page !== 'card' || cardSide || !front || revealButton.disabled) return
+
+ if (db.lexi.calm || matchMedia('(prefers-reduced-motion: reduce)').matches || !front.animate) {
+  card(true)
+  document.querySelector('.flash')?.focus({preventScroll: true})
+  return
+ }
+
+ revealButton.disabled = true
+ const hint = front.querySelector('details')
+ const hintWasOpen = hint?.open
+ const height = front.getBoundingClientRect().height
+ sound41('flip', .78)
+ const turnOut = front.animate([
+  {transform: 'perspective(850px) rotateY(0deg)'},
+  {transform: 'perspective(850px) rotateY(-89deg)'}
+ ], {duration: 185, easing: 'cubic-bezier(.42,0,.8,.55)', fill: 'forwards'})
+ await turnOut.finished.catch(() => {})
+ if (!front.isConnected || page !== 'card' || cardSide) return
+
+ const previousScroll = scrollY
+ card(true)
+ const back = document.querySelector('.flash')
+ if (hintWasOpen) back.querySelector('details').open = true
+ window.scrollTo(0, Math.min(previousScroll, back.offsetTop))
+ back.focus({preventScroll: true})
+ back.animate([
+  {transform: 'perspective(850px) rotateY(89deg)', minHeight: height + 'px'},
+  {transform: 'perspective(850px) rotateY(-4deg)'},
+  {transform: 'perspective(850px) rotateY(0deg)'}
+ ], {duration: 260, easing: 'cubic-bezier(.16,.76,.32,1)'})
+}
+
 document.addEventListener('pointerdown',ev=>{
  let p=db.lexi,k=itemKey(p.wear,7)
  if(p.calm||p.classic||!k||!ev.target.closest('button'))return
@@ -63,27 +113,39 @@ document.addEventListener('pointerdown',ev=>{
 })
 const sparkLogo='<svg viewBox="0 0 24 24" fill="#ffc334" width="17" height="19" aria-hidden="true"><path stroke="#e99108" stroke-linejoin="round" stroke-width="1.5" d="M12 2L3 14h8l-1 8 11-13h-8l3-7Z"/></svg>'
 const flameLogo='<svg viewBox="0 0 24 24" width="18" height="19" aria-hidden="true"><path fill="#fa6a31" d="M11 1Q18 7 15 11Q18 10 18 7C25 17 18 23 12 23C4 23 1 16 6 9Q6 13 9 13Q7 7 11 1"/><path fill="#ffc02d" d="M10 22Q4 19 11 13Q11 17 13 16Q15 14 14 12Q20 21 10 22"/></svg>'
-const book41=`<svg viewBox="0 0 160 60" aria-hidden="true" class="openBook"><path fill="#382175" d="M5 26H155L158 51L89 56Q80 62 70 56L2 50Z"/><path fill="#e69f36" d="M9 22L151 21L154 48L86 53Q80 58 74 53L6 47Z"/><path fill="#ece0c1" d="M14 16L146 16L151 45L80 51L10 44Z"/><path fill="#fffdf4" d="M18 10Q54 6 80 21L80 49Q57 37 10 41Z"/><path fill="#fff0d6" d="M143 10Q108 6 80 21V49Q103 39 150 41Z"/><path stroke="#cfb49f" stroke-linecap="round" stroke-width="1.6" fill="none" d="M23 18Q44 15 69 23M21 24Q44 21 69 29M20 30Q44 27 57 32M92 24Q115 16 137 19M92 30Q115 22 136 25M92 36Q115 28 126 30"/><path d="M118 33L129 32L134 55L127 52L122 57Z" fill="#fe7161"/></svg>`
+const book41=`<svg viewBox="0 0 160 60" aria-hidden="true" class="openBook"><path fill="#382175" d="M5 26H155L158 51L89 56Q80 62 70 56L2 50Z"/><path fill="#e69f36" d="M9 22L151 21L154 48L86 53Q80 58 74 53L6 47Z"/><path fill="#ece0c1" d="M14 16L146 16L151 45L80 51L10 44Z"/><path fill="#fffdf4" d="M18 10Q54 6 80 21L80 49Q57 37 10 41Z"/><path fill="#fff0d6" d="M143 10Q108 6 80 21V49Q103 39 150 41Z"/><path stroke="#cfb49f" stroke-linecap="round" stroke-width="1.6" fill="none" d="M23 18Q44 15 69 23M21 24Q44 21 69 29M20 30Q44 27 57 32M92 24Q115 16 137 19M92 30Q115 22 136 25M92 36Q115 28 126 30"/><path d="M118 33L129 32L134 55L127 52L122 57Z" fill="#fe7161"/><path class="bookLeaf" d="M80 22Q105 6 143 10L150 41Q111 39 80 49Z" fill="#fffdf3" stroke="#e4bd8c" stroke-width="1"/></svg>`
 const window41=`<svg class="studyWindow" viewBox="0 0 210 235" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
  <defs>
- <linearGradient id="glass41" x2="0" y2="1"><stop stop-color="#846aff"/><stop offset=".46" stop-color="#efa2d5"/><stop offset=".8" stop-color="#ffd495"/></linearGradient>
+ <linearGradient id="glass41" x2="0" y2="1"><stop class="skyTop"/><stop class="skyMiddle" offset=".55"/><stop class="skyBottom" offset="1"/></linearGradient>
+ <radialGradient id="lampGlow"><stop stop-color="#ffd588" stop-opacity=".85"/><stop offset="1" stop-color="#ffd588" stop-opacity="0"/></radialGradient>
  <clipPath id="arch41"><path d="M49 202V94a73 73 0 0 1 146 0V202Z"/></clipPath>
  </defs>
  <path d="M41 204V94a81 81 0 0 1 162 0V204Z" fill="#372284" stroke="#a795fd" stroke-width="2"/>
  <g clip-path="url(#arch41)">
  <path d="M0 0H210V219H0Z" fill="url(#glass41)"/>
- <circle cx="142" cy="69" r="34" fill="#ffdeb3" opacity=".28"/><circle cx="142" cy="69" r="25" fill="#fff0b5"/>
- <path d="M165 76q7-11 20-6q9-22 26-9v17H158M43 90q16-10 23-6q13-19 26 0q18-1 20 9H43" fill="#ffe1df" opacity=".82"/>
- <path fill="#916cbe" d="M35 126L54 126V106L65 94L75 106V141H126V123H159V103H165V82L169 69L173 82V103H179V120H186V110H205V220H40Z"/>
+ <g class="studySun"><circle cx="147" cy="72" r="34" fill="#ffefd3" opacity=".24"/><circle cx="147" cy="72" r="24" fill="#fff2b7"/></g>
+ <g class="studyMoon"><circle cx="148" cy="63" r="31" fill="#e1ddff" opacity=".14"/><path fill="#fff2cc" d="M158 44a20 20 0 1 0 9 29 18 18 0 0 1-9-29Z"/></g>
+ <path class="studyCloud" d="M165 76q7-11 20-6q9-22 26-9v17H158M43 90q16-10 23-6q13-19 26 0q18-1 20 9H43" fill="#ffe1df" opacity=".82"/>
+ <path class="studyCity" fill="#916cbe" d="M35 126L54 126V106L65 94L75 106V141H126V123H159V103H165V82L169 69L173 82V103H179V120H186V110H205V220H40Z"/>
  <path stroke="#6846af" fill="none" stroke-width="5" d="M122 18V164M45 95H203"/>
- <path fill="#fff4cc" d="M73 56l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM98 42l1 3 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+ <g class="studyStars" fill="#fff0d6">
+ <path d="M73 56l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM98 42l1 3 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+ <circle cx="171" cy="36" r="1.5"/><circle cx="108" cy="76" r="2"/><circle cx="182" cy="76" r="1.4"/>
+ <path fill="#ffe397" d="M57 115h4v7h-4Zm10 8h4v7h-4Zm96-15h4v7h-4Zm8 9h4v7h-4Z"/>
+ </g>
  </g>
  <path d="M0 194H210V235H0Z" fill="#43309c"/><path d="M0 194H210V207H0Z" fill="#ab87e8"/>
  <path d="M0 207H210" stroke="#7353bd" stroke-width="4"/>
  <g transform="translate(167 170)"><rect width="61" height="24" rx="4" fill="#5633b1"/><rect x="4" y="4" width="58" height="15" rx="3" fill="#ffe2c5"/><rect x="8" y="-19" width="56" height="19" rx="4" fill="#31aeab"/><rect x="12" y="-15" width="53" height="11" rx="3" fill="#fff1d2"/></g>
+ <g class="deskLamp" transform="translate(181 153)">
+ <ellipse class="lampLight" cx="3" cy="6" rx="38" ry="40" fill="url(#lampGlow)"/>
+ <path d="M16 38H-2Q-4 34 1 33h12V15h4v18h3q5 1 3 5Z" fill="#d79b65"/>
+ <path d="M-5 18L1 3H24l6 15Q13 24-5 18Z" fill="#bc795e"/>
+ <path class="lampShade" d="M-5 16L1 3H24l6 13Q13 20-5 16Z" fill="#f3bf98"/>
+ </g>
  </svg>`
 function readingFox(){
- return '<span class="windowZone">'+window41+weatherArt(itemKey(db.lexi.wear,8))+'</span><button aria-label="Lexi" class="reader" onclick="animate41(this)">'+dressed() +book41+buddyIcon(itemKey(db.lexi.wear,6))+'</button>'
+ return '<span class="windowZone" data-light="'+studyLight()+'">'+window41+weatherArt(itemKey(db.lexi.wear,8))+'</span><button aria-label="Greet Lexi" class="reader" onclick="greetLexi(this)">'+dressed() +book41+buddyIcon(itemKey(db.lexi.wear,6))+'</button>'
 }
 function lexMast(){
  return `<div class="mast"><button class="brand41" onclick="profile()"><img src="fox.svg" alt="">Лекси</button><button class="xp41" aria-label="Lexi profile and rewards" onclick="profile()">${sparkLogo}${db.lexi.xp} XP <i></i>${flameLogo}${streak41()}</button>${button(icon('search',21),'searchPage()','plain searchIcon','aria-label="Search the notes"')}</div>`

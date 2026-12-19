@@ -367,7 +367,7 @@ function card(side=false){
  ${rev?(side?display(d.en):maskedDefinition(d)):'<h1>'+esc(d.title)+'</h1>'}
  ${side?'<hr>'+(rev?'<h2>'+esc(d.title)+'</h2>':display(d.en))+voice([d.id]):'<p class="instruction">Say the '+(rev?'term':'full definition')+' from memory.</p>'}
  ${ru(d.ru)}</article>
- ${side?'<div class="tools">'+button(icon('repeat',17)+' Again','judgeCard(false)','outline')+button(check+' I know it','judgeCard(true)','primary')+'</div>':button('Reveal '+(rev?'term':'definition')+arrow,'card(true)','primary full')}
+ ${side?'<div class="tools">'+button(icon('repeat',17)+' Again','judgeCard(false)','outline')+button(check+' I know it','judgeCard(true)','primary')+'</div>':button('Reveal '+(rev?'term':'definition')+arrow,'revealCard(this)','primary full')}
  ${deck.from!=null?button('Back to question '+num(deck.from+1),'openLesson('+deck.from+')','plain endLink'):''}`,'terms')
 }
 function judgeCard(ok){
