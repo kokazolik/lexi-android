@@ -678,7 +678,8 @@ function review(filter='due'){
  ${!keys.some(match)?'<p class="instruction">'+(filter==='due'?'Nothing is due yet.':'No entries yet.')+'</p>':''}`,'review')
 }
 function settings(){
- paint('settings',`<div class="eyebrow">LEXI　/　4.1</div><h1>Settings</h1>${settingPanel()}
+ paint('settings',`<div class="eyebrow">LEXI　/　4.2</div><h1>Settings</h1>${settingPanel()}
+ ${dev?.checkUpdates?'<article class="paper standalone"><h3>App updates</h3>'+button('Check for updates','dev.checkUpdates()','outline full')+'</article>':''}
  <article class="paper standalone"><h3>Reading size</h3><div class="seg">${[16,18,21].map(x=>control(x+' px','setting(0,'+x+')',db.font===x)).join('')}</div>
  <div class="prose">${esc(Q[0].blocks[0].en)}</div>
  <h3>Audio speed</h3><div class="seg">${[.8,1,1.15].map(x=>control(x+'×','setting(1,'+x+')',db.rate===x)).join('')}</div>

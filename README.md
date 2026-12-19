@@ -15,3 +15,9 @@
 Понадобятся JDK, Python 3, zip, Android SDK Platform 35 и Android SDK Build Tools 34.0.0. Укажи каталог SDK в `ANDROID_SDK_ROOT` и запусти `./build.sh`. Скрипт соберёт `build/lexi-unsigned.apk`. Для установки подпиши его своим ключом через `apksigner`.
 
 Учебный материал хранится в `source/course.json`. Скрипт `source/build.py` собирает офлайн-интерфейс в `assets/index.html`. Источники звуков указаны в [audio-credits.txt](assets/audio-credits.txt), лицензии шрифтов находятся в [assets/type](assets/type).
+
+## Обновления
+
+Начиная с версии 4.2, Лекси проверяет последний стабильный релиз GitHub при запуске. Ручная проверка доступна через **Settings → App updates → Check for updates**. Для установки Android запросит подтверждение. При первой установке из приложения Android может запросить разрешение на установку из этого источника.
+
+Для следующего релиза увеличь `versionName` и `versionCode` в манифесте. Опубликуй стабильный релиз с тегом вида `v4.3` и приложи `Lexi-4.3.apk`. Если вложения GitHub недоступны, добавь подписанный APK в `releases/Lexi-4.3.apk` до создания тега. Чтобы обновление установилось поверх предыдущей версии, подпиши APK тем же ключом.

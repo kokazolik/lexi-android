@@ -28,6 +28,7 @@ public class Main extends Activity{
   super.onDestroy();
  }
  WebView w;
+ AppUpdate appUpdate;
  SharedPreferences prefs;
  public void onCreate(Bundle b){
  super.onCreate(b);
@@ -50,8 +51,11 @@ public class Main extends Activity{
  });
  w.addJavascriptInterface(new Bridge(),"LexiDevice");
  w.loadUrl("file:///android_asset/index.html");
+ appUpdate=new AppUpdate(this);
+ appUpdate.check(false);
  }
  public class Bridge{
+ @JavascriptInterface public void checkUpdates(){runOnUiThread(()->appUpdate.check(true));}
  @JavascriptInterface public void stopSounds(){runOnUiThread(()->stopEffects());}
  @JavascriptInterface public void sound(String key,int level,int pitch){
   if(level<=0||level>100||pitch<60||pitch>160)return;
@@ -91,5 +95,9 @@ public class Main extends Activity{
  void refresh(){if(w!=null)w.evaluateJavascript("window.updateReminder && updateReminder()",null);}
  public void onResume(){super.onResume();refresh();}
  public void onRequestPermissionsResult(int code,String[] p,int[] r){super.onRequestPermissionsResult(code,p,r);refresh();}
+ @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+  super.onActivityResult(requestCode,resultCode,data);
+  if(requestCode==AppUpdate.INSTALL_ACCESS)appUpdate.onInstallAccessResult();
+ }
  public void onBackPressed(){w.evaluateJavascript("window.backToMap && backToMap()",v->{if("false".equals(v))moveTaskToBack(true);});}
 }
