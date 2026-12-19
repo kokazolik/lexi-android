@@ -12,6 +12,6 @@
 
 ## Сборка
 
-Понадобятся JDK, Python 3, zip, Android SDK Platform 35 и Android SDK Build Tools 35.0.0. Укажи каталог SDK в `ANDROID_SDK_ROOT` и запусти `./build.sh`. Скрипт соберёт `build/lexi-unsigned.apk`. Для установки подпиши его своим ключом через `apksigner`.
+Понадобятся JDK, Python 3, zip, Android SDK Platform 35 и Android SDK Build Tools 34.0.0. Укажи каталог SDK в `ANDROID_SDK_ROOT` и запусти `./build.sh`. Скрипт соберёт `build/lexi-unsigned.apk`. Для установки подпиши его своим ключом через `apksigner`.
 
 Учебный материал хранится в `source/course.json`. Скрипт `source/build.py` собирает офлайн-интерфейс в `assets/index.html`. Источники звуков указаны в [audio-credits.txt](assets/audio-credits.txt), лицензии шрифтов находятся в [assets/type](assets/type).
