@@ -30,6 +30,7 @@ import org.json.JSONObject;
 final class AppUpdate {
     private static final String REPO = "kokazolik/lexi-android";
     private static final String LATEST = "https://api.github.com/repos/" + REPO + "/releases/latest";
+    private static final String RELEASES = "https://github.com/" + REPO + "/releases/";
     private static final String DOWNLOAD = "https://github.com/" + REPO + "/releases/download/";
     private static final String TAG_FILES = "https://raw.githubusercontent.com/" + REPO + "/refs/tags/";
     private static final long MAX_APK = 100L * 1024 * 1024;
@@ -167,13 +168,16 @@ final class AppUpdate {
     boolean dismiss() {
         if (phase.isEmpty()) return false;
         if ("offer".equals(phase) || "failed".equals(phase) || "ready".equals(phase)
-                || "permission".equals(phase) || "complete".equals(phase)) show("", "", -1);
+                || "permission".equals(phase) || "complete".equals(phase)
+                || "checkFailed".equals(phase) || "current".equals(phase)) show("", "", -1);
         return true;
     }
 
     void act(String action) {
         if ("dismiss".equals(action)) {
             dismiss();
+        } else if ("check".equals(action) && "checkFailed".equals(phase)) {
+            check(true);
         } else if ("download".equals(action) && available != null
                 && ("offer".equals(phase) || "failed".equals(phase))) {
             download(available.url, available.size);
@@ -196,38 +200,109 @@ final class AppUpdate {
             if (manual) message("Проверка или загрузка уже выполняется.");
             return;
         }
+        if (manual) {
+            available = null;
+            show("checking", "Проверяю последнюю версию на GitHub…", -1);
+        }
         run(() -> {
-            ByteArrayOutputStream response = new ByteArrayOutputStream();
-            if (!transfer(LATEST, response, 512 * 1024, true, -1, null)) {
-                if (manual) onScreen(() -> message("На GitHub пока нет релиза."));
-                return null;
-            }
-            JSONObject release = new JSONObject(response.toString("UTF-8"));
-            String tag = release.getString("tag_name");
-            PackageInfo installed = installedPackage();
-            if (!isNewer(tag, installed.versionName)) {
-                if (manual) onScreen(() -> message("У тебя актуальная версия Лекси."));
-                return null;
-            }
-            String filename = "Lexi-" + tag.substring(1) + ".apk";
-            String expectedUrl = DOWNLOAD + tag + "/" + filename;
-            JSONArray assets = release.getJSONArray("assets");
-            for (int i = 0; i < assets.length(); i++) {
-                JSONObject asset = assets.getJSONObject(i);
-                if (filename.equals(asset.optString("name"))
-                        && expectedUrl.equals(asset.optString("browser_download_url"))) {
-                    long size = asset.getLong("size");
-                    if (size <= 0 || size > MAX_APK) throw new IOException("Invalid asset size");
-                    return () -> offer(tag.substring(1), expectedUrl, size);
+            String installed = installedPackage().versionName;
+            Release release;
+            try {
+                release = apiRelease();
+            } catch (IOException | org.json.JSONException apiError) {
+                try {
+                    String tag = latestTagFromWeb();
+                    release = tag == null ? null : taggedRelease(tag);
+                } catch (IOException webError) {
+                    if (!manual) return null;
+                    String details = "GitHub API: " + networkReason(apiError)
+                            + ". Сайт GitHub: " + networkReason(webError) + ".";
+                    return () -> show("checkFailed", details, -1);
                 }
             }
-            String taggedUrl = TAG_FILES + tag + "/releases/" + filename;
-            return () -> offer(tag.substring(1), taggedUrl, -1);
-        }, "Не удалось проверить обновления. Попробуй позже.", false, manual);
+            if (release == null || !isNewer("v" + release.version, installed)) {
+                if (!manual) return null;
+                String text = release == null ? "На GitHub пока нет релиза." : "У тебя актуальная версия Лекси.";
+                return () -> show("current", text, -1);
+            }
+            Release next = release;
+            return () -> offer(next.version, next.url, next.size);
+        }, "Не удалось проверить обновления.", false, manual);
+    }
+
+    private static Release taggedRelease(String tag) {
+        String version = tag.substring(1);
+        return new Release(version, TAG_FILES + tag + "/releases/Lexi-" + version + ".apk", -1);
+    }
+
+    private static Release apiRelease() throws IOException, org.json.JSONException {
+        ByteArrayOutputStream response = new ByteArrayOutputStream();
+        if (!transfer(LATEST, response, 512 * 1024, true, -1, null)) {
+            throw new IOException("GitHub HTTP 404");
+        }
+        JSONObject release = new JSONObject(response.toString("UTF-8"));
+        String tag = release.getString("tag_name");
+        if (!validTag(tag)) throw new IOException("Invalid release tag");
+        Release fallback = taggedRelease(tag);
+        String filename = "Lexi-" + fallback.version + ".apk";
+        String expectedUrl = DOWNLOAD + tag + "/" + filename;
+        JSONArray assets = release.getJSONArray("assets");
+        for (int i = 0; i < assets.length(); i++) {
+            JSONObject asset = assets.getJSONObject(i);
+            long size = asset.optLong("size");
+            if (filename.equals(asset.optString("name")) && expectedUrl.equals(asset.optString("browser_download_url"))
+                    && size > 0 && size <= MAX_APK) {
+                return new Release(fallback.version, expectedUrl, size);
+            }
+        }
+        return fallback;
+    }
+
+    static String latestTagFromWeb() throws IOException {
+        URL url = new URL(RELEASES + "latest");
+        HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
+        connection.setRequestMethod("HEAD");
+        connection.setInstanceFollowRedirects(false);
+        connection.setConnectTimeout(6500);
+        connection.setReadTimeout(8000);
+        connection.setRequestProperty("User-Agent", "Lexi-Android");
+        connection.setRequestProperty("Cache-Control", "no-cache");
+        try {
+            int code = connection.getResponseCode();
+            if (code == 404) return null;
+            if (code != 301 && code != 302 && code != 303 && code != 307 && code != 308) {
+                throw new IOException("GitHub HTTP " + code);
+            }
+            String location = connection.getHeaderField("Location");
+            if (location == null) throw new IOException("Missing release redirect");
+            String destination = new URL(url, location).toString();
+            if (destination.equals(RELEASES.substring(0, RELEASES.length() - 1))) return null;
+            String prefix = RELEASES + "tag/";
+            if (!destination.startsWith(prefix)) throw new IOException("Invalid release redirect");
+            String tag = destination.substring(prefix.length());
+            if (!validTag(tag)) throw new IOException("Invalid release tag");
+            return tag;
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static String networkReason(Exception error) {
+        if (error instanceof java.net.UnknownHostException) return "адрес недоступен";
+        if (error instanceof java.net.SocketTimeoutException) return "время ожидания истекло";
+        if (error instanceof javax.net.ssl.SSLException) return "ошибка защищённого соединения";
+        String reason = error.getMessage();
+        if (reason != null && reason.matches("GitHub HTTP [0-9]{3}")) return reason.substring(7);
+        if (error instanceof org.json.JSONException) return "не удалось прочитать ответ";
+        return "нет ответа или ответ не распознан";
+    }
+
+    private static boolean validTag(String tag) {
+        return tag.matches("v[0-9]{1,6}(\\.[0-9]{1,6}){1,2}");
     }
 
     static boolean isNewer(String tag, String current) {
-        if (!tag.matches("v[0-9]{1,6}(\\.[0-9]{1,6}){1,2}")
+        if (!validTag(tag)
                 || current == null || !current.matches("[0-9]{1,6}(\\.[0-9]{1,6}){1,2}")) {
             return false;
         }
@@ -365,11 +440,14 @@ final class AppUpdate {
             }
             HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
             connection.setInstanceFollowRedirects(false);
-            connection.setConnectTimeout(12000);
-            connection.setReadTimeout(20000);
+            connection.setConnectTimeout(metadata ? 6500 : 12000);
+            connection.setReadTimeout(metadata ? 8000 : 20000);
             connection.setRequestProperty("User-Agent", "Lexi-Android");
             connection.setRequestProperty("Accept-Encoding", "identity");
-            if (metadata) connection.setRequestProperty("Accept", "application/vnd.github+json");
+            if (metadata) {
+                connection.setRequestProperty("Accept", "application/vnd.github+json");
+                connection.setRequestProperty("Cache-Control", "no-cache");
+            }
             try {
                 int status = connection.getResponseCode();
                 if (status >= 300 && status < 400) {
@@ -419,6 +497,7 @@ final class AppUpdate {
             } catch (Exception error) {
                 completion = showFailure ? () -> {
                     if (downloading) show("failed", failure, -1);
+                    else if ("checking".equals(phase)) show("checkFailed", failure, -1);
                     else if ("prepare".equals(phase) || "confirm".equals(phase)) show("ready", failure, -1);
                     else message(failure);
                 } : null;

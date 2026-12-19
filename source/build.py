@@ -26,7 +26,7 @@ edit('<article class="flash"><small>TERM ${num(d.num)}</small>', '''<article cla
 edit('<div class="studyBox"><small>FLASHCARDS', '''<div class="studyBox">${littleLex('','topicFox')}<small>FLASHCARDS''')
 edit('class="result ${r.correct?\'success\':\'\'}"><small>', '''class="result ${r.correct?'success':''}">${littleLex(r.correct?'happy':'oops','resultFox')}<small>''')
 edit("+'<h1>Set complete</h1>", "+littleLex('happy','finishFox')+'<h1>Set complete</h1>")
-edit('LEXI　/　4.0','LEXI　/　4.4.1')
+edit('LEXI　/　4.0','LEXI　/　4.4.2')
 edit('<h1>Settings</h1>', '''<h1>Settings</h1>${settingPanel()}
  ${dev?.checkUpdates?'<article class="paper standalone"><h3>App updates</h3>'+button('Check for updates','dev.checkUpdates()','outline full')+'</article>':''}''')
 edit("function openLesson(i,view='Read'){","function openLesson(i,view='Read'){")

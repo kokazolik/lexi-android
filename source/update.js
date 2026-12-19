@@ -19,13 +19,15 @@ updateDialog.innerHTML = `
 document.body.append(updateDialog)
 updateDialog.querySelector('.update-art').innerHTML = dressed()
 const updateStage = {
+ checkFailed: ['Повторить', 'check'],
+ current: ['Закрыть', 'dismiss'],
  offer: ['Скачать', 'download'],
  failed: ['Повторить', 'download'],
  ready: ['Установить', 'install'],
  permission: ['Открыть настройки', 'permission'],
  complete: ['Закрыть', 'dismiss']
 }
-const updateWorking = new Set(['download', 'verify', 'prepare', 'confirm', 'install'])
+const updateWorking = new Set(['checking', 'download', 'verify', 'prepare', 'confirm', 'install'])
 updateDialog.querySelector('.outline').onclick = () => dev?.updateAction('dismiss')
 updateDialog.addEventListener('cancel', event => {
  event.preventDefault()
@@ -54,7 +56,7 @@ window.renderLexiUpdate = ({phase, caption, version, percent}) => {
   const button = actions.querySelector('.primary')
   button.textContent = action[0]
   button.onclick = () => dev?.updateAction(action[1])
-  actions.querySelector('.outline').hidden = phase === 'complete'
+  actions.querySelector('.outline').hidden = phase === 'complete' || phase === 'current'
  }
  if (!updateDialog.open) updateDialog.showModal()
 }
