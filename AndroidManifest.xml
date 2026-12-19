@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="study.lexico.pocket" android:versionCode="17" android:versionName="4.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="study.lexico.pocket" android:versionCode="18" android:versionName="4.4">
 <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 <uses-permission android:name="android.permission.INTERNET"/>
@@ -6,7 +6,6 @@
 <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 <application android:label="Лекси" android:icon="@drawable/icon" android:allowBackup="false" android:theme="@android:style/Theme.Holo.Light.NoActionBar">
 <receiver android:name=".Reminder" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
-<provider android:name=".UpdateFileProvider" android:authorities="study.lexico.pocket.update" android:exported="false" android:grantUriPermissions="true"/>
 <activity android:name=".Main" android:windowSoftInputMode="adjustResize" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
 </activity></application></manifest>

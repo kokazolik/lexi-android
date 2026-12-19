@@ -21,8 +21,9 @@ public class Main extends Activity{
   if(sounds!=null)for(int stream:activeSounds)sounds.stop(stream);
   activeSounds.clear();
  }
- public void onPause(){stopEffects();super.onPause();}
+ public void onPause(){if(appUpdate!=null)appUpdate.pause();stopEffects();super.onPause();}
  public void onDestroy(){
+  if(appUpdate!=null)appUpdate.close();
   if(sounds!=null){sounds.release();sounds=null;}
   if(w!=null){w.removeJavascriptInterface("LexiDevice");w.destroy();w=null;}
   super.onDestroy();
@@ -50,11 +51,13 @@ public class Main extends Activity{
  public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
  });
  w.addJavascriptInterface(new Bridge(),"LexiDevice");
+ appUpdate=new AppUpdate(this,w);
  w.loadUrl("file:///android_asset/index.html");
- appUpdate=new AppUpdate(this);
  appUpdate.check(false);
  }
  public class Bridge{
+ @JavascriptInterface public void updatePanelReady(){runOnUiThread(()->appUpdate.publish());}
+ @JavascriptInterface public void updateAction(String action){runOnUiThread(()->appUpdate.act(action));}
  @JavascriptInterface public void checkUpdates(){runOnUiThread(()->appUpdate.check(true));}
  @JavascriptInterface public void stopSounds(){runOnUiThread(()->stopEffects());}
  @JavascriptInterface public void sound(String key,int level,int pitch){
@@ -93,11 +96,11 @@ public class Main extends Activity{
  }
  }
  void refresh(){if(w!=null)w.evaluateJavascript("window.updateReminder && updateReminder()",null);}
- public void onResume(){super.onResume();refresh();}
+ public void onResume(){super.onResume();refresh();if(appUpdate!=null)appUpdate.resume();}
  public void onRequestPermissionsResult(int code,String[] p,int[] r){super.onRequestPermissionsResult(code,p,r);refresh();}
  @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
   super.onActivityResult(requestCode,resultCode,data);
   if(requestCode==AppUpdate.INSTALL_ACCESS)appUpdate.onInstallAccessResult();
  }
- public void onBackPressed(){w.evaluateJavascript("window.backToMap && backToMap()",v->{if("false".equals(v))moveTaskToBack(true);});}
+ public void onBackPressed(){if(appUpdate!=null&&appUpdate.dismiss())return;w.evaluateJavascript("window.backToMap && backToMap()",v->{if("false".equals(v))moveTaskToBack(true);});}
 }

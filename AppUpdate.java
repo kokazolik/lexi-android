@@ -1,8 +1,14 @@
 package study.lexico.pocket;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.ClipData;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.content.pm.PackageInstaller;
+import android.os.Build;
+import android.webkit.WebView;
+import java.io.FileInputStream;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
@@ -32,28 +38,176 @@ final class AppUpdate {
     private final Activity activity;
     private boolean busy;
     private boolean askingInstallAccess;
+    private final WebView web;
+    private final PackageInstaller installer;
+    private final String resultAction;
+    private volatile int sessionId = -1;
+    private boolean resumed;
+    private Intent confirmation;
+    private Release available;
+    private String phase = "";
+    private String caption = "";
+    private int percent = -1;
 
-    AppUpdate(Activity activity) {
+    private static final class Release {
+        final String version;
+        final String url;
+        final long size;
+
+        Release(String version, String url, long size) {
+            this.version = version;
+            this.url = url;
+            this.size = size;
+        }
+    }
+
+    private final BroadcastReceiver installResult = new BroadcastReceiver() {
+        @Override public void onReceive(Context context, Intent result) {
+            if (sessionId < 0 || result.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1) != sessionId) return;
+            int status = result.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+            if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                confirmation = result.getParcelableExtra(Intent.EXTRA_INTENT);
+                if (confirmation != null) {
+                    show("confirm", "Подтверди обновление в окне Android.", -1);
+                    openConfirmation();
+                    return;
+                }
+            }
+            sessionId = -1;
+            confirmation = null;
+            if (status == PackageInstaller.STATUS_SUCCESS) {
+                show("complete", "Обновление установлено.", 100);
+            } else if (status == PackageInstaller.STATUS_FAILURE_ABORTED) {
+                show("ready", "Установка отменена. APK уже скачан.", -1);
+            } else {
+                show("ready", "Android не завершил установку. Можно повторить.", -1);
+            }
+        }
+    };
+
+    private final PackageInstaller.SessionCallback sessionProgress = new PackageInstaller.SessionCallback() {
+        @Override public void onCreated(int id) {}
+        @Override public void onBadgingChanged(int id) {}
+        @Override public void onActiveChanged(int id, boolean active) {}
+        @Override public void onFinished(int id, boolean success) {}
+        @Override public void onProgressChanged(int id, float progress) {
+            if (id == sessionId && "install".equals(phase)) {
+                show("install", "Android устанавливает обновление…",
+                        Math.min(99, Math.max(0, Math.round(progress * 100))));
+            }
+        }
+    };
+
+    AppUpdate(Activity activity, WebView web) {
         this.activity = activity;
+        this.web = web;
+        installer = activity.getPackageManager().getPackageInstaller();
+        resultAction = activity.getPackageName() + ".UPDATE_RESULT." + java.util.UUID.randomUUID();
+        IntentFilter filter = new IntentFilter(resultAction);
+        if (Build.VERSION.SDK_INT >= 33) {
+            activity.registerReceiver(installResult, filter, Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            activity.registerReceiver(installResult, filter);
+        }
+        installer.registerSessionCallback(sessionProgress, new android.os.Handler(activity.getMainLooper()));
+    }
+
+    void resume() {
+        resumed = true;
+        openConfirmation();
+    }
+
+    void pause() {
+        resumed = false;
+    }
+
+    void close() {
+        installer.unregisterSessionCallback(sessionProgress);
+        activity.unregisterReceiver(installResult);
+    }
+
+    private void openConfirmation() {
+        if (!resumed || confirmation == null) return;
+        Intent prompt = confirmation;
+        confirmation = null;
+        try {
+            activity.startActivity(prompt);
+            show("install", "Установка обновления…", -1);
+        } catch (RuntimeException error) {
+            int id = sessionId;
+            sessionId = -1;
+            if (id >= 0) {
+                try { installer.abandonSession(id); }
+                catch (RuntimeException ignored) { /* Android may already have closed the session. */ }
+            }
+            show("ready", "Не удалось открыть окно подтверждения Android.", -1);
+        }
+    }
+
+    void publish() {
+        JSONObject state = new JSONObject();
+        try {
+            state.put("phase", phase);
+            state.put("caption", caption);
+            state.put("version", available == null ? "" : available.version);
+            state.put("percent", percent);
+        } catch (org.json.JSONException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+        web.evaluateJavascript("window.renderLexiUpdate && window.renderLexiUpdate(" + state + ")", null);
+    }
+
+    private void show(String stage, String text, int progress) {
+        phase = stage;
+        caption = text;
+        percent = progress;
+        publish();
+    }
+
+    boolean dismiss() {
+        if (phase.isEmpty()) return false;
+        if ("offer".equals(phase) || "failed".equals(phase) || "ready".equals(phase)
+                || "permission".equals(phase) || "complete".equals(phase)) show("", "", -1);
+        return true;
+    }
+
+    void act(String action) {
+        if ("dismiss".equals(action)) {
+            dismiss();
+        } else if ("download".equals(action) && available != null
+                && ("offer".equals(phase) || "failed".equals(phase))) {
+            download(available.url, available.size);
+        } else if ("install".equals(action) && "ready".equals(phase)) {
+            install();
+        } else if ("permission".equals(action) && "permission".equals(phase) && !askingInstallAccess) {
+            askingInstallAccess = true;
+            try {
+                activity.startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + activity.getPackageName())), INSTALL_ACCESS);
+            } catch (RuntimeException error) {
+                askingInstallAccess = false;
+                show("ready", "Не удалось открыть настройки установки.", -1);
+            }
+        }
     }
 
     void check(boolean manual) {
-        if (busy || askingInstallAccess) {
+        if (busy || askingInstallAccess || sessionId >= 0) {
             if (manual) message("Проверка или загрузка уже выполняется.");
             return;
         }
         run(() -> {
             ByteArrayOutputStream response = new ByteArrayOutputStream();
-            if (!transfer(LATEST, response, 512 * 1024, true)) {
+            if (!transfer(LATEST, response, 512 * 1024, true, -1, null)) {
                 if (manual) onScreen(() -> message("На GitHub пока нет релиза."));
-                return;
+                return null;
             }
             JSONObject release = new JSONObject(response.toString("UTF-8"));
             String tag = release.getString("tag_name");
             PackageInfo installed = installedPackage();
             if (!isNewer(tag, installed.versionName)) {
                 if (manual) onScreen(() -> message("У тебя актуальная версия Лекси."));
-                return;
+                return null;
             }
             String filename = "Lexi-" + tag.substring(1) + ".apk";
             String expectedUrl = DOWNLOAD + tag + "/" + filename;
@@ -64,13 +218,12 @@ final class AppUpdate {
                         && expectedUrl.equals(asset.optString("browser_download_url"))) {
                     long size = asset.getLong("size");
                     if (size <= 0 || size > MAX_APK) throw new IOException("Invalid asset size");
-                    onScreen(() -> offer(tag.substring(1), expectedUrl, size));
-                    return;
+                    return () -> offer(tag.substring(1), expectedUrl, size);
                 }
             }
             String taggedUrl = TAG_FILES + tag + "/releases/" + filename;
-            onScreen(() -> offer(tag.substring(1), taggedUrl, -1));
-        }, "Не удалось проверить обновления. Попробуй позже.", manual);
+            return () -> offer(tag.substring(1), taggedUrl, -1);
+        }, "Не удалось проверить обновления. Попробуй позже.", false, manual);
     }
 
     static boolean isNewer(String tag, String current) {
@@ -90,33 +243,30 @@ final class AppUpdate {
 
     private void offer(String version, String url, long size) {
         if (askingInstallAccess) return;
-        new AlertDialog.Builder(activity)
-                .setTitle("Доступна Лекси " + version)
-                .setMessage("Скачать обновление с GitHub?")
-                .setNegativeButton("Позже", null)
-                .setPositiveButton("Скачать", (dialog, button) -> download(url, size))
-                .show();
+        available = new Release(version, url, size);
+        show("offer", "Новая версия готова к скачиванию.", -1);
     }
 
     private void download(String url, long size) {
         if (busy) return;
-        message("Скачиваю обновление…");
+        show("download", "Скачиваю APK с GitHub…", size > 0 ? 0 : -1);
         run(() -> {
             File incomplete = new File(activity.getCacheDir(), "lexi-update-staged.apk");
-            File apk = updateFile(activity);
             try {
                 try (FileOutputStream stream = new FileOutputStream(incomplete)) {
-                    transfer(url, stream, size > 0 ? size : MAX_APK, false);
+                    transfer(url, stream, size > 0 ? size : MAX_APK, false, size,
+                            progress -> onScreen(() -> show("download", "Скачиваю APK с GitHub…", progress)));
                 }
+                onScreen(() -> show("verify", "Проверяю подпись приложения…", -1));
                 if ((size > 0 && incomplete.length() != size) || !isValidUpgrade(incomplete)) {
                     throw new IOException("Invalid update APK");
                 }
-                if (!incomplete.renameTo(apk)) throw new IOException("Cannot stage update APK");
-                onScreen(this::install);
+                if (!incomplete.renameTo(updateFile(activity))) throw new IOException("Cannot stage update APK");
+                return () -> show("ready", "Файл проверен. Всё готово к установке.", -1);
             } finally {
                 incomplete.delete();
             }
-        }, "Не удалось скачать или проверить APK. Попробуй позже.", true);
+        }, "Не удалось скачать или проверить APK. Попробуй ещё раз.", true, true);
     }
 
     @SuppressWarnings("deprecation")
@@ -141,38 +291,57 @@ final class AppUpdate {
     }
 
     private void install() {
+        if (busy || sessionId >= 0) return;
         if (!activity.getPackageManager().canRequestPackageInstalls()) {
-            new AlertDialog.Builder(activity)
-                    .setTitle("Разрешение Android")
-                    .setMessage("Разреши Лекси устанавливать обновления. Затем подтверди установку в системном окне.")
-                    .setNegativeButton("Позже", null)
-                    .setPositiveButton("Открыть настройки", (dialog, button) -> {
-                        askingInstallAccess = true;
-                        try {
-                            activity.startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                                    Uri.parse("package:" + activity.getPackageName())), INSTALL_ACCESS);
-                        } catch (RuntimeException error) {
-                            askingInstallAccess = false;
-                            message("Не удалось открыть настройки установки.");
+            show("permission", "В настройках Android разреши Лекси устанавливать обновления.", -1);
+            return;
+        }
+        File apk = updateFile(activity);
+        if (!apk.isFile()) {
+            show("failed", "Файл обновления недоступен. Скачай его ещё раз.", -1);
+            return;
+        }
+        show("prepare", "Передаю APK установщику Android…", 0);
+        run(() -> {
+            PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(activity.getPackageName());
+            params.setSize(apk.length());
+            int id = installer.createSession(params);
+            sessionId = id;
+            boolean committed = false;
+            try (PackageInstaller.Session session = installer.openSession(id);
+                 InputStream input = new FileInputStream(apk)) {
+                try (OutputStream output = session.openWrite("base.apk", 0, apk.length())) {
+                    byte[] buffer = new byte[65536];
+                    long total = 0;
+                    int lastPercent = -1;
+                    for (int count; (count = input.read(buffer)) != -1;) {
+                        output.write(buffer, 0, count);
+                        total += count;
+                        int progress = (int) (total * 100 / apk.length());
+                        if (progress != lastPercent) {
+                            lastPercent = progress;
+                            onScreen(() -> show("prepare", "Передаю APK установщику Android…", progress));
                         }
-                    })
-                    .show();
-            return;
-        }
-        if (!updateFile(activity).isFile()) {
-            message("Файл обновления недоступен. Скачай его ещё раз.");
-            return;
-        }
-        Uri apk = UpdateFileProvider.uri(activity);
-        Intent installer = new Intent(Intent.ACTION_VIEW)
-                .setDataAndType(apk, "application/vnd.android.package-archive")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        installer.setClipData(ClipData.newRawUri("Lexi update", apk));
-        try {
-            activity.startActivity(installer);
-        } catch (RuntimeException error) {
-            message("Android не смог открыть установщик.");
-        }
+                    }
+                    session.fsync(output);
+                }
+                Intent result = new Intent(resultAction).setPackage(activity.getPackageName());
+                int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+                if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
+                PendingIntent callback = PendingIntent.getBroadcast(activity, id, result, flags);
+                onScreen(() -> show("confirm", "Ожидаю подтверждения Android…", -1));
+                session.commit(callback.getIntentSender());
+                committed = true;
+                return null;
+            } finally {
+                if (!committed) {
+                    sessionId = -1;
+                    installer.abandonSession(id);
+                }
+            }
+        }, "Не удалось подготовить установку. Можно повторить.", false, true);
     }
 
     void onInstallAccessResult() {
@@ -180,8 +349,12 @@ final class AppUpdate {
         if (activity.getPackageManager().canRequestPackageInstalls()) install();
     }
 
+    private interface Progress {
+        void report(int percent);
+    }
+
     private static boolean transfer(String address, OutputStream output, long limit,
-                                    boolean metadata) throws IOException {
+                                    boolean metadata, long expectedSize, Progress progress) throws IOException {
         URL url = new URL(address);
         for (int redirect = 0; redirect <= 5; redirect++) {
             String host = url.getHost();
@@ -195,6 +368,7 @@ final class AppUpdate {
             connection.setConnectTimeout(12000);
             connection.setReadTimeout(20000);
             connection.setRequestProperty("User-Agent", "Lexi-Android");
+            connection.setRequestProperty("Accept-Encoding", "identity");
             if (metadata) connection.setRequestProperty("Accept", "application/vnd.github+json");
             try {
                 int status = connection.getResponseCode();
@@ -209,10 +383,19 @@ final class AppUpdate {
                 try (InputStream input = connection.getInputStream()) {
                     byte[] buffer = new byte[32768];
                     long total = 0;
+                    long length = expectedSize > 0 ? expectedSize : connection.getContentLengthLong();
+                    int lastPercent = -1;
                     for (int count; (count = input.read(buffer)) != -1;) {
                         total += count;
                         if (total > limit) throw new IOException("Response exceeded size limit");
                         output.write(buffer, 0, count);
+                        if (progress != null && length > 0) {
+                            int value = (int) Math.min(100, total * 100 / length);
+                            if (value != lastPercent) {
+                                lastPercent = value;
+                                progress.report(value);
+                            }
+                        }
                     }
                 }
                 return true;
@@ -224,19 +407,27 @@ final class AppUpdate {
     }
 
     private interface Operation {
-        void run() throws Exception;
+        Runnable run() throws Exception;
     }
 
-    private void run(Operation operation, String failure, boolean showFailure) {
+    private void run(Operation operation, String failure, boolean downloading, boolean showFailure) {
         busy = true;
         new Thread(() -> {
+            Runnable completion;
             try {
-                operation.run();
+                completion = operation.run();
             } catch (Exception error) {
-                if (showFailure) onScreen(() -> message(failure));
-            } finally {
-                activity.runOnUiThread(() -> busy = false);
+                completion = showFailure ? () -> {
+                    if (downloading) show("failed", failure, -1);
+                    else if ("prepare".equals(phase) || "confirm".equals(phase)) show("ready", failure, -1);
+                    else message(failure);
+                } : null;
             }
+            Runnable done = completion;
+            onScreen(() -> {
+                busy = false;
+                if (done != null) done.run();
+            });
         }, "Lexi update").start();
     }
 

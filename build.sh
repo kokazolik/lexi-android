@@ -11,9 +11,9 @@ mkdir -p build/classes build/dex
 python3 source/build.py
 
 if [[ -n "${ECJ_JAR:-}" ]]; then
-    java -jar "$ECJ_JAR" -8 -proc:none -cp "$platform" -d build/classes Main.java Reminder.java AppUpdate.java UpdateFileProvider.java
+    java -jar "$ECJ_JAR" -8 -proc:none -cp "$platform" -d build/classes Main.java Reminder.java AppUpdate.java
 else
-    javac --release 8 -classpath "$platform" -d build/classes Main.java Reminder.java AppUpdate.java UpdateFileProvider.java
+    javac --release 8 -classpath "$platform" -d build/classes Main.java Reminder.java AppUpdate.java
 fi
 "$tools/d8" --min-api 26 --lib "$platform" --output build/dex build/classes/study/lexico/pocket/*.class
 "$tools/aapt2" compile --dir res -o build/resources.zip
